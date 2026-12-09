@@ -1,0 +1,319 @@
+---
+title: "Access to github from Workbench using a Custom Oauth Integration"
+description: "Secure connections to version control"
+author: "Lisa"
+date: "2026-12-09"
+format:
+  html:
+    code-fold: true
+    code-summary: "Show the code"
+editor: source
+toc: true
+image: "img/"
+draft: false
+freeze: true
+filters:
+   - lightbox
+lightbox: auto
+categories:
+  - Posit
+---
+
+## Purpose
+
+There are three options for authenticating from Workbench to your Git repositories:
+
+- **Personal access token (PAT):** the easiest to set up, but some companies turn PATs off.
+- **SSH key managed by each user:** SSH on port 22 is blocked in Snowflake's container service (SPCS). GitHub supports SSH over port 443 as a workaround, but each user would need to set it up.
+- **Custom OAuth integration:** Workbench handles each user's sign-in to GitHub, including through a GitHub App, then stores and refreshes their short-lived access tokens.
+
+Why security teams sometimes prefer the third option: a PAT is a long-lived secret that each user creates, copies, and stores somewhere, often in a file in their home directory. If it leaks it works until someone notices and revokes it. With a GitHub App, users never handle a token. GitHub issues user access tokens that expire after 8 hours, and Workbench refreshes them in the background. The refresh token itself expires after 6 months, so an abandoned sign-in eventually stops working on its own. Access is also limited to the repositories where the organization installed the App, and the App's permissions, rather than everything the user can reach.
+
+::: {.callout-warning}
+Custom OAuth integrations are a **Preview** feature in Workbench ([docs](https://docs.posit.co/ide/server-pro/user/posit-workbench/managed-credentials/custom_oauth.html)). Git also doesn't use the custom OAuth token automatically yet, so each user needs a small credential helper (below).
+:::
+
+## Steps
+
+### GitHub side
+
+A GitHub org admin creates a GitHub Auth App and installs it on the organization that owns the repositories.
+
+1. Register the App ([GitHub docs](https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app)):
+   - **Callback URL:** the URL shown in the Workbench custom OAuth integration form. It looks like `https://<your-workbench-url>/oauth_redirect_callback` ([GitHub docs](https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/about-the-user-authorization-callback-url)).
+   - **Expire user authorization tokens:** leave enabled. It's what makes the tokens short-lived. 
+   - **Webhook:** not needed. Turn off **Active**.
+   - **Repository permissions:** **Contents: Read and write** so users can clone and push ([GitHub docs](https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/choosing-permissions-for-a-github-app)).
+2. Generate a client secret, and **note the client ID and client secret.**
+3. Install the App on the organization and choose which repositories it can reach ([GitHub docs](https://docs.github.com/en/apps/using-github-apps/installing-your-own-github-app)).
+
+With a GitHub App, repository access comes from where the App is installed and its permissions, not from OAuth scopes. Users still only get access to repositories they could already reach themselves.
+
+### Workbench admin
+
+Add the GitHub App as a custom OAuth integration ([docs](https://docs.posit.co/partnerships/snowflake/posit-team/workbench/external-oauth.html#custom-oauth-integration)):
+
+1. On the Workbench **Manage** page, open **OAuth Integrations**, click **Add Integration**, and select **Custom: OAuth Provider**.
+2. Fill out the form:
+   - **Name:** `GitHub`. The user scripts below look the integration up by this exact name.
+   - **Client ID** and **Client Secret:** from the GitHub App.
+   - **Authorize URL:** `https://github.com/login/oauth/authorize`
+   - **Token URL:** `https://github.com/login/oauth/access_token`
+   - **Scopes:** GitHub Apps ignore scopes, since permissions come from the App itself.
+3. Click **Save Configuration**, then **Upgrade** on the Workbench management page.
+
+Workbench needs `github.com:443` in its egress network rule for sign-in and Git, and `api.github.com:443` for API calls ([docs](https://docs.posit.co/partnerships/snowflake/posit-team/workbench/manage.html#change-the-egress)). If GitHub uses an IP allow list, add the app's outbound IPs to it ([docs](https://docs.posit.co/partnerships/snowflake/posit-team/networking/network-policies.html#obtain-public-ips)).
+
+If on SPCS click Upgrade ([docs](https://docs.posit.co/partnerships/snowflake/posit-team/workbench/external-oauth.html#custom-oauth-integration)) to make sure the changes are pulled in. 
+
+### Each user
+
+1. Sign in to GitHub on the **Managed Credentials** page in Workbench settings, or from the **Available Credentials** view in Positron Pro and VS Code ([docs](https://docs.posit.co/partnerships/snowflake/posit-team/workbench/external-oauth.html#how-users-access-a-custom-integration), [Available Credentials](https://docs.posit.co/ide/server-pro/user/positron/guide/available-credentials.html)).
+2. Acquire the token in the session. To automate this set up a Git credential helper (see [Automated](#automated) below). Because the helper asks Workbench for a fresh token every time Git needs one, there's nothing to run when a session starts.
+
+## User examples
+
+Git doesn't pick up those tokens on its own today. Code in a session has to request the token from Workbench using the `rstudioapi` R package or the `posit-sdk` Python package ([docs](https://docs.posit.co/ide/server-pro/user/posit-workbench/managed-credentials/custom_oauth.html#getting-an-access-token)). The Posit Team Native App installs both.
+
+### Check you're signed in
+
+Workbench keeps the token and hands it out on request ([docs](https://docs.posit.co/partnerships/snowflake/posit-team/workbench/external-oauth.html#how-users-access-a-custom-integration)). Verify by asking Workbench whether you're signed in to the integration:
+
+::: {.panel-tabset}
+
+#### R
+
+```r
+integration <- rstudioapi::findOAuthIntegration(
+  display_name = "^GitHub$",
+  authenticated = TRUE
+)
+
+if (is.null(integration)) "Not signed in to GitHub" else "Signed in to GitHub"
+```
+
+#### Python
+
+```python
+from posit.workbench import Client
+
+integration = Client().oauth.integrations.find_by(
+    display_name="^GitHub$",
+    authenticated=True,
+)
+
+print("Signed in to GitHub" if integration else "Not signed in to GitHub")
+```
+
+#### Bash
+
+```bash
+python3 -c 'from posit.workbench import Client; i = Client().oauth.integrations.find_by(display_name="^GitHub$", authenticated=True); print("Signed in to GitHub" if i else "Not signed in to GitHub")'
+```
+
+:::
+
+Once the credential helper below is set up, this checks what Git itself receives, with the token masked:
+
+```bash
+printf 'protocol=https\nhost=github.com\n\n' | git credential fill | sed 's/^password=.*/password=****/'
+```
+
+If it shows `username=oauth2` and a masked password without prompting you, Git is getting the token from Workbench.
+
+### Check the token works
+
+Confirm the user is signed in and the token can call GitHub. This should print the user's GitHub username.
+
+::: {.panel-tabset}
+
+#### R
+
+```r
+integration <- rstudioapi::findOAuthIntegration(display_name = "^GitHub$")
+credentials <- rstudioapi::getOAuthCredentials(audience = integration$guid)
+
+response <- httr2::request("https://api.github.com/user") |>
+  httr2::req_auth_bearer_token(credentials$access_token) |>
+  httr2::req_perform() |>
+  httr2::resp_body_json()
+
+response$login
+```
+
+#### Python
+
+```python
+import requests
+from posit.workbench import Client
+
+client = Client()
+integration = client.oauth.integrations.find_by(display_name="^GitHub$")
+credentials = client.oauth.get_credentials(integration["guid"])
+
+response = requests.get(
+    "https://api.github.com/user",
+    headers={"Authorization": f"Bearer {credentials['access_token']}"},
+)
+print(response.json()["login"])
+```
+
+#### Bash
+
+```bash
+TOKEN=$(python3 -c 'from posit.workbench import Client; c = Client(); i = c.oauth.integrations.find_by(display_name="^GitHub$"); print(c.oauth.get_credentials(i["guid"])["access_token"], end="")')
+
+curl -s -H "Authorization: Bearer $TOKEN" https://api.github.com/user | grep '"login"'
+```
+
+:::
+
+### Ad hoc
+
+To use the token for a single Git command:
+
+::: {.panel-tabset}
+
+#### R
+
+```r
+integration <- rstudioapi::findOAuthIntegration(display_name = "^GitHub$")
+credentials <- rstudioapi::getOAuthCredentials(audience = integration$guid)
+
+Sys.setenv(TOKEN = credentials$access_token)
+system("git -c 'credential.helper=!f() { echo username=oauth2; echo password=$TOKEN; }; f' clone https://github.com/ORG/REPO.git")
+Sys.unsetenv("TOKEN")
+```
+
+#### Python
+
+```python
+import os
+import subprocess
+from posit.workbench import Client
+
+client = Client()
+integration = client.oauth.integrations.find_by(display_name="^GitHub$")
+credentials = client.oauth.get_credentials(integration["guid"])
+
+subprocess.run(
+    [
+        "git",
+        "-c",
+        "credential.helper=!f() { echo username=oauth2; echo password=$TOKEN; }; f",
+        "clone",
+        "https://github.com/ORG/REPO.git",
+    ],
+    env={**os.environ, "TOKEN": credentials["access_token"]},
+    check=True,
+)
+```
+
+#### Bash
+
+```bash
+TOKEN=$(python3 -c 'from posit.workbench import Client; c = Client(); i = c.oauth.integrations.find_by(display_name="^GitHub$"); print(c.oauth.get_credentials(i["guid"])["access_token"], end="")')
+
+git -c credential.helper="!f() { echo username=oauth2; echo password=$TOKEN; }; f" clone https://github.com/ORG/REPO.git
+```
+
+:::
+
+The `-c` option applies the credential helper to that one command only so the token isn't saved to any Git config file or the repo's remote URL. Avoid the common `https://oauth2:$TOKEN@github.com/...` url pattern, which saves the token in `.git/config`.
+
+The token expires after 8 hours, so this is good for testing but not for daily use.
+
+### Automated
+
+A Git credential helper is a program Git runs whenever it needs to sign in to a server. Git calls it with the argument `get`, and the helper prints a username and password ([Git docs](https://git-scm.com/docs/gitcredentials)). This helper prints a fresh token from Workbench each time, so the user never handles the token, and it's never written to disk.
+
+Create the helper in the user's home directory. It's a bash script either way; pick the version that gets the token with R or with Python.
+
+::: {.panel-tabset}
+
+#### R
+
+```bash
+mkdir -p ~/bin
+cat > ~/bin/git-credential-github-oauth <<'EOF'
+#!/usr/bin/env bash
+[ "$1" = get ] || exit 0
+token=$(Rscript -e 'tryCatch({
+  i <- rstudioapi::findOAuthIntegration(display_name = "^GitHub$")
+  cat(rstudioapi::getOAuthCredentials(audience = i$guid)$access_token)
+}, error = function(e) invisible())' 2>/dev/null)
+[ -n "$token" ] || exit 0
+printf 'username=oauth2\npassword=%s\n' "$token"
+EOF
+chmod 700 ~/bin/git-credential-github-oauth
+```
+
+#### Python
+
+```bash
+mkdir -p ~/bin
+cat > ~/bin/git-credential-github-oauth <<'EOF'
+#!/usr/bin/env bash
+[ "$1" = get ] || exit 0
+token=$(python3 - 2>/dev/null <<'PY'
+from posit.workbench import Client
+try:
+    c = Client()
+    i = c.oauth.integrations.find_by(display_name="^GitHub$")
+    print(c.oauth.get_credentials(i["guid"])["access_token"], end="")
+except Exception:
+    pass
+PY
+)
+[ -n "$token" ] || exit 0
+printf 'username=oauth2\npassword=%s\n' "$token"
+EOF
+chmod 700 ~/bin/git-credential-github-oauth
+```
+
+:::
+
+Register it for GitHub:
+
+```bash
+git config --global credential.https://github.com.helper "$HOME/bin/git-credential-github-oauth"
+```
+
+Test it:
+
+```bash
+git ls-remote https://github.com/ORG/REPO.git
+```
+
+If that lists branches, `clone`, `pull`, and `push` work too.
+
+How it works:
+
+- `[ "$1" = get ] || exit 0`: Git also calls helpers with `store` and `erase`. The helper ignores those, since it fetches a fresh token every time.
+- `tryCatch(...)` (R), `try`/`except` (Python), and `[ -n "$token" ] || exit 0`: if the user isn't signed in, or their sign-in expired, the helper prints nothing. Git then falls back to its normal prompt instead of failing with a confusing error.
+- `Rscript` or `python3` must be on the PATH Git runs under, and point to an R or Python that has `rstudioapi` or `posit-sdk` installed. The Native App installs both in every version it provides, so the defaults should work. If a user switches to their own virtual environment without `posit-sdk`, use the full path to a Native App Python instead.
+- `credential.https://github.com.helper`: Git uses the helper only for GitHub addresses.
+- `--global`: the setting lives in `~/.gitconfig`, in the persistent home directory, so it works in every new session and in RStudio Pro, Positron, and VS Code.
+- Each user has their own copy: `~` is the user's own home directory, and `chmod 700` makes the helper readable and runnable only by its owner. The script holds no token. It asks Workbench for the token of whoever is running it, so one user's helper can't hand out another user's token.
+
+To remove it:
+
+```bash
+git config --global --unset credential.https://github.com.helper
+```
+
+## Troubleshooting
+
+- **401 or "Authentication failed":** check on the GitHub side first. Run `curl -H "Authorization: Bearer $TOKEN" https://api.github.com/user/installations`. An empty list usually means the App isn't installed on the organization that owns the repository.
+- **Git prompts for a username and password:** the user isn't signed in, or their sign-in expired. Sign in again on the Managed Credentials page.
+- **An old PAT is being used instead:** a previously configured `credential.helper store` can answer first. Remove it with `git config --global --unset credential.helper` and delete `~/.git-credentials`.
+- **Seeing what Git does:** run the command with `GIT_TRACE=1` in front to list which helpers Git called.
+- **"No OAuth integration named GitHub":** the name in the script must exactly match the integration's **Name**, including case.
+
+## References
+
+- [Posit Team Native App: Custom OAuth integration](https://docs.posit.co/partnerships/snowflake/posit-team/workbench/external-oauth.html#custom-oauth-integration)
+- [Workbench: Custom OAuth credentials](https://docs.posit.co/ide/server-pro/user/posit-workbench/managed-credentials/custom_oauth.html)
+- [rstudioapi: getOAuthCredentials()](https://rstudio.github.io/rstudioapi/reference/getOAuthCredentials.html)
+- [GitHub: Generating a user access token for a GitHub App](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
+- [Git: gitcredentials](https://git-scm.com/docs/gitcredentials)

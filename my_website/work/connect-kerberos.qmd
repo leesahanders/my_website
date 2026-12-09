@@ -1,0 +1,35 @@
+---
+title: "Connect and kerberos authentication using a service account"
+description: "Secure connections to data"
+author: "Lisa"
+date: "2026-12-09"
+format:
+  html:
+    code-fold: true
+    code-summary: "Show the code"
+editor: source
+toc: true
+image: "img/"
+draft: false
+freeze: true
+filters:
+   - lightbox
+lightbox: auto
+categories:
+  - Posit
+---
+
+
+## Purpose 
+
+
+::: {.callout-warning}
+
+:::
+
+## Steps
+
+## Troubleshooting
+
+## References
+
