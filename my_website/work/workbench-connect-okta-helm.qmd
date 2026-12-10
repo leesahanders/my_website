@@ -1,0 +1,88 @@
+---
+title: "Helm chart example of Okta connections to Posit Workbench and Connect"
+description: "Quick examples"
+author: "Lisa"
+date: "2026-12-10"
+format:
+  html:
+    code-fold: true
+    code-summary: "Show the code"
+editor: source
+toc: true
+image: "img/"
+draft: false
+freeze: true
+filters:
+   - lightbox
+lightbox: auto
+categories:
+  - Posit
+---
+
+For the Oauth settings: 
+
+- **Connect:** `[https://<your Connect hostname>/__login__/callback](https://<your Connect hostname>/__login__/callback)` ([docs](https://docs.posit.co/connect/admin/authentication/oauth2-openid-based/openid-connect/index.html#configuration))
+- **Workbench:** `https://<your Workbench hostname>/openid/callback` ([docs](https://docs.posit.co/ide/server-pro/admin/authenticating_users/openid_connect_authentication.html#configuring-your-openid-provider))
+
+In yaml form the complete auth sections will end up looking something like this (tweaked to how your auth is set up and what parameters need to be explicitly outlined): 
+
+Connect:
+
+```
+config:
+  Authentication:
+    Provider: oauth2
+  OAuth2:
+    ClientId: "<okta-connect-client-id>"
+    # client secret read from your existing CSI mount; add it to the SecretProviderClass
+    ClientSecretFile: /mnt/secrets-store/oidc-client-secret
+    OpenIDConnectIssuer: "https://<your-okta-domain>"
+    RequireUsernameClaim: true
+    # create Connect groups automatically from the Okta groups claim
+    GroupsAutoProvision: true
+    CustomScope: groups
+  Authorization:
+    # assign Connect roles from Okta group membership
+    UserRoleGroupMapping: true
+    DefaultUserRole: viewer
+    PublisherRoleMapping:
+      - "<okta-group-for-publishers>"
+    AdministratorRoleMapping:
+      - "<okta-group-for-admins>"
+```
+
+Workbench:
+
+```
+config:
+  server:
+    rserver.conf:
+      # OIDC authentication
+      auth-openid: 1
+      auth-openid-issuer: "https://<your-okta-domain>"
+      auth-openid-username-claim: preferred_username
+      # just-in-time user provisioning
+      user-provisioning-enabled: 1
+      user-provisioning-register-on-first-login: 1
+      auth-pam-sessions-enabled: 1
+  # client ID and secret come from a Kubernetes Secret
+  existingSecrets:
+    - name: posit-workbench-dev-openid
+      items:
+        - key: openid-client-secret
+          path: openid-client-secret
+  # SSSD (legacy LDAP/AD provisioning) isn't needed with JIT
+  sssd:
+    enabled: false
+```
+
+The openid-client-secret key in that Secret holds two lines:  
+
+```
+client-id=<okta-workbench-client-id>  
+client-secret=<okta-workbench-client-secret>
+```
+
+In Okta, we recommend the Posit Workbench app from the Okta catalog, with Application username format set to Email prefix. Workbench usernames become Linux usernames, which can't contain @. The email prefix gives a valid username (jsmith rather than jsmith@email.com)
+
+Docs: [Okta with OpenID Connect quick start](https://docs.posit.co/ide/server-pro/admin/quick-starts/okta-openid.html#create-okta-application), [just-in-time provisioning](https://docs.posit.co/ide/server-pro/admin/user_provisioning/just_in_time_provisioning.html#configuration), [using existing secrets in the Helm chart](https://github.com/rstudio/helm/blob/main/charts/rstudio-workbench/README.md#using-existing-secrets-for-arbitrary-configurations)
