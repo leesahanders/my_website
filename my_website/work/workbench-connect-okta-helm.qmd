@@ -61,10 +61,16 @@ config:
       auth-openid: 1
       auth-openid-issuer: "https://<your-okta-domain>"
       auth-openid-username-claim: preferred_username
+      auth-openid-scopes: groups              # request the groups claim
       # just-in-time user provisioning
       user-provisioning-enabled: 1
       user-provisioning-register-on-first-login: 1
       auth-pam-sessions-enabled: 1
+      # admin dashboard (admin-enabled is already 1 in the chart defaults)
+      admin-enabled: 1
+      admin-group: posit-workbench-admins     # must match the Okta group name
+      # optional: superusers can join other users' sessions for troubleshooting
+      # admin-superuser-group: posit-workbench-superadmins
   # client ID and secret come from a Kubernetes Secret
   existingSecrets:
     - name: posit-workbench-dev-openid
@@ -75,6 +81,8 @@ config:
   sssd:
     enabled: false
 ```
+
+Workbench grants admin rights by Linux group (`admin-group`). With JIT, Workbench creates groups from the Okta groups claim at each login. So an Okta group like `posit-workbench-admins`, sent in the ID token, becomes a Workbench group, and `admin-group` points at it to allow users those permissions. Anyone in `posit-workbench-admins` then sees the admin dashboard at `https://<your Workbench hostname>/admin`
 
 The openid-client-secret key in that Secret holds two lines:  
 

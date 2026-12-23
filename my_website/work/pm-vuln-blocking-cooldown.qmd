@@ -1,0 +1,141 @@
+---
+title: "Package Manager Governance"
+description: "Vulnerability blocking and cooldowns"
+author: "Lisa"
+date: "2026-12-23"
+format:
+  html:
+    code-fold: true
+    code-summary: "Show the code"
+editor: source
+toc: true
+image: "img/"
+draft: false
+freeze: true
+filters:
+   - lightbox
+lightbox: auto
+categories:
+  - Posit
+---
+
+## Why would you do this
+
+Malicious or broken releases are often caught and pulled shortly after they are published with these two settings: 
+
+- **Cooldown:** new versions don't reach users until they are 7 days old.
+- **Vulnerability blocking:** versions with a known vulnerability in [OSV](https://osv.dev/) can't be downloaded.
+
+By setting this up any package versions reported as vulnerable during the cooldown period is blocked before it ever appears.
+
+The tradeoff is that the cooldown delays security fixes too.
+
+## Complete example
+
+### Get CLI access
+
+Add the admin user to the `rstudio-pm` group, then log out and back in:
+
+```bash
+sudo usermod -aG rstudio-pm <USER>
+alias rspm='/opt/rstudio-pm/bin/rspm'
+```
+
+Or, on Advanced, create a token to use the [CLI remotely](https://docs.posit.co/rspm/admin/admin-cli.html#cli-remote-use):
+
+```bash
+rspm create token --scope=blocklist:admin --expires=20d --description="Manage blocklist rules" --user="admin@example.com"
+```
+
+### Set the cooldown
+
+Config file: `/etc/rstudio-pm/rstudio-pm.gcfg`
+
+```ini
+[CRAN]
+DelaySyncDuration = 7d
+
+[Bioconductor]
+DelaySyncDuration = 7d
+
+[PyPI]
+DelaySyncDuration = 7d
+
+[Vulnerabilities]
+; Already the default
+Enabled = true
+
+[Server]
+; Optional: logs blocked downloads. Add to your existing [Server] section
+ServiceLog = "/var/log/rstudio/rstudio-pm/rstudio-pm.service.log"
+```
+
+Restart after changing the config. You don't need to restart after running `rspm` commands.
+
+```bash
+sudo systemctl restart rstudio-pm
+```
+
+### Block vulnerable packages
+
+`[Vulnerabilities] Enabled = true` doesn't block anything. It only controls whether Package Manager downloads vulnerability data. To block packages, create **one** of these rules:
+
+```bash
+# Server-wide (Enhanced or Advanced)
+rspm create blocklist-rule --vulns --description="Block known vulns everywhere"
+
+# One repo (Advanced)
+rspm create blocklist-rule --vulns --repo=pypi --description="Block known vulns in the pypi repo"
+
+# One source (Advanced)
+rspm create blocklist-rule --vulns --source=pypi --description="Block known vulns from the pypi source"
+```
+
+`--vulns` blocks every known vulnerability, whatever its severity. On Advanced, `--min-severity=7.0` sets a threshold instead. CRAN and Bioconductor vulnerabilities have no scores, so they are still blocked unless you add `--block-unscored=false`.
+
+## Testing
+
+### Vulnerability blocking
+
+These should all report the package as blocked. The `jsonlite` test needs a rule that covers your CRAN repo.
+
+```bash
+rspm test blocklist-rules --repo=pypi --package-name=requests --version=2.19.1
+rspm test blocklist-rules --repo=pypi --package-name=pillow --version=9.5.0
+rspm test blocklist-rules --repo=cran --package-name=jsonlite --version=1.8.7
+```
+
+Users who try to download a blocked package get an `HTTP 403 Forbidden`.
+
+### Cooldown
+
+Compare a package that releases often. Package Manager should be about a week behind PyPI:
+
+```bash
+pip index versions boto3 --index-url https://pypi.org/simple
+pip index versions boto3 --index-url https://<your-ppm-host>/pypi/latest/simple
+```
+
+## When something you need is blocked
+
+First, try a fixed version ([R](https://docs.posit.co/rspm/user/vulnerabilities/remediate-r-package.html), [Python](https://docs.posit.co/rspm/user/vulnerabilities/remediate-python-package.html)). If a vulnerability doesn't apply to you, accept that one CVE (2026.12.0 or later):
+
+```bash
+rspm create vulnerability-exception --vuln-id=<CVE-ID> --reason="Why this is acceptable"
+```
+
+`DelaySyncDuration` has no exceptions. If you need to let urgent fixes through early, use a [minimum-age rule](https://docs.posit.co/rspm/admin/security/package.html#age-blocking) for the cooldown instead (Advanced, 2026.06.0 or later).
+
+## Undo it
+
+```bash
+rspm list blocklist-rules
+rspm delete blocklist-rule --id=<ID>
+```
+
+To remove the cooldown, delete the `DelaySyncDuration` lines and restart.
+
+## Learn more
+
+- [Blocking packages with vulnerabilities](https://docs.posit.co/rspm/admin/security/package.html#vulnerability-blocking)
+- [Delaying a mirror's sync](https://docs.posit.co/rspm/admin/security/package.html#delay-sync)

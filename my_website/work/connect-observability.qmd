@@ -1,0 +1,155 @@
+---
+title: "Connect observability"
+description: "Metrics and monitoring"
+author: "Lisa"
+date: "2026-12-17"
+format:
+  html:
+    code-fold: true
+    code-summary: "Show the code"
+editor: source
+toc: true
+image: "img/"
+draft: false
+freeze: true
+filters:
+   - lightbox
+lightbox: auto
+categories:
+  - Posit
+---
+
+This covers the ways to get information out of Connect: the built-in CPU and RAM graphs, the audit log, application logs, and sending data to Splunk, Datadog, CloudWatch or Grafana. For the other products and a general overview, see [Monitoring Posit Team](Monitoring%20Posit%20Team.qmd).
+
+## Legacy dashboard metrics
+
+These are the old System → Metrics graphs for CPU and RAM on the whole server. They were deprecated in Connect 2026.03.0 and are hidden by default. To bring them back, set both of the following in `/etc/rstudio-connect/rstudio-connect.gcfg` and restart Connect (these settings aren't reloadable):
+
+```
+[Metrics]
+Enabled = true
+RRDEnabled = true
+```
+
+The graphs only record from the moment you turn them on, so there is no history before that. If you want data to look back on later, turn them on now. The old system will be removed in a future release, and Posit's documented replacement is OpenTelemetry. If `Metrics.DashboardURL` is set, the Metrics page shows that external dashboard instead of the built-in graphs.
+
+Docs: [Resource metrics](https://docs.posit.co/connect/admin/operational-metrics/index.html#resource-metrics), [Metrics.DashboardURL](https://docs.posit.co/connect/admin/appendix/configuration/index.html#Metrics.DashboardURL)
+
+## Core logging
+
+If all you need is an audit trail (who logged in, account creation and deletion, and permission changes), Connect's audit log covers that, and it's what I'd set up first. Connect keeps these events in its database. To also write them to a file, which is easier to ingest into Splunk, add this to the same config file and restart Connect. The file path is a suggestion, and Connect needs permission to write there:
+  
+```
+[Logging]
+AuditLog = "/var/log/rstudio/rstudio-connect/audit.json"
+AuditLogFormat = "JSON"
+```
+
+What it records:
+
+- Logins, including failed attempts: `user_login`, `user_login_failure`
+- Accounts created, edited, locked and removed: `add_user`, `edit_user` (records the old and new name, email, role and username), `update_lock_user`, `remove_user`
+- Permission changes on content: `assign_user_app_role`, `remove_user_app_role`, `assign_group_app_role`, `remove_group_app_role`
+- Changes to what an RBAC role can do: `set_rbac_role_permissions`, `update_rbac_role_permissions`
+
+Two things the docs don't list: a plain "user logged out" event (only `oauth_integration_logout`, which is about OAuth integrations), and what is recorded when a user is deleted in the dashboard. `remove_user` is documented for removal with the `usermanager` command-line tool.
+
+[Auditing](https://docs.posit.co/connect/admin/auditing/index.html), [Audit log format](https://docs.posit.co/connect/admin/logging/index.html#audit-logs), [User events](https://docs.posit.co/connect/admin/auditing/events/index.html#user-events), [Content permission events](https://docs.posit.co/connect/admin/auditing/events/index.html#content-permission-events), [RBAC events](https://docs.posit.co/connect/admin/auditing/events/index.html#rbac-events)
+
+### Splunk
+
+Install a Splunk Universal Forwarder on the Connect server and have it watch the file. Make sure the forwarder's user can read the file, and set up log rotation for it.
+
+inputs.conf:
+
+```
+[monitor:///var/log/rstudio/rstudio-connect/audit.json]
+sourcetype = posit:connect:audit
+index = <your index>
+```
+
+props.conf:
+
+```
+[posit:connect:audit]
+INDEXED_EXTRACTIONS = json
+```
+
+Put the `props.conf` stanza on the forwarder, because Splunk doesn't re-parse structured data on the indexer. If you'd rather extract the fields when you search instead of when you index, use `KV_MODE = json` instead. Your Splunk admins will know which fits your setup and what index and sourcetype names to use.
+
+Splunk's own docs: [Monitor files and directories with inputs.conf](https://help.splunk.com/en/splunk-enterprise/get-started/get-data-in/10.4/get-data-from-files-and-directories/monitor-files-and-directories-with-inputs.conf), [Extract fields from files with structured data](https://help.splunk.com/en/splunk-enterprise/get-started/get-data-in/9.4/configure-indexed-field-extraction/extract-fields-from-files-with-structured-data)
+
+There is also a [community-built Fluent Bit plugin](https://forum.posit.co/t/announcing-a-way-to-forward-logs-from-rsconnect-to-elasticsearch-splunk-and-many-others/101194) from 2021 that forwards Shiny app logs to Splunk and other tools. It isn't supported by Posit, has no prebuilt binaries, and doesn't cover the audit log, so I'd use the forwarder instead.
+
+## Sending data to Datadog, CloudWatch and Grafana
+
+All three below use Connect's OpenTelemetry export. Turn it on and add an `OTLPEndpoint` section to the same config file, then restart Connect (these settings aren't reloadable). OpenTelemetry in Connect needs 2026.02.0 or later. [Getting started with OpenTelemetry](https://docs.posit.co/connect/admin/opentelemetry/getting-started.html), [OTLPEndpoint settings](https://docs.posit.co/connect/admin/appendix/configuration/index.html#OTLPEndpoint)
+
+### Datadog
+
+Connect's docs say Datadog needs the Datadog Agent running on the same host as Connect, acting as the local collector. Point Connect at the agent's OTLP receiver, which you also need to turn on in the agent's own config:
+
+```
+[OpenTelemetry]
+Enabled = true
+
+[OTLPEndpoint "datadog"]
+Endpoint = http://localhost:4318
+```
+
+Datadog can also take OTLP directly, and the Workbench OpenTelemetry page has an example with the endpoint `https://otlp-http.datadoghq.com` and a `DD-API-KEY` header. Datadog's own docs put limits on the direct route (the metrics endpoint only accepts delta metrics, and the traces endpoint is in preview), so I'd start with the agent. If you do send direct, put the key in `EncryptedHeader` so it's encrypted at rest.
+
+Connect's OpenTelemetry overview page links a ready-made Datadog dashboard. [Connect OpenTelemetry overview](https://docs.posit.co/connect/admin/opentelemetry/index.html), [Datadog OTLP intake](https://docs.datadoghq.com/opentelemetry/setup/otlp_ingest/metrics/), [Workbench OpenTelemetry (destination keys)](https://docs.posit.co/ide/server-pro/admin/auditing_and_monitoring/opentelemetry.html#destination-keys)
+
+### CloudWatch
+
+Posit's docs don't cover CloudWatch. CloudWatch accepts OTLP directly, but requests have to be signed with AWS SigV4, and Connect's `OTLPEndpoint` can only set static headers. So I wouldn't point Connect straight at the CloudWatch endpoint. Put the CloudWatch agent or an OpenTelemetry Collector (with the sigv4auth extension) on the Connect host and send to that:
+
+```
+[OpenTelemetry]
+Enabled = true
+
+[OTLPEndpoint "cloudwatch"]
+Endpoint = http://localhost:4318
+```
+
+Use the port your CloudWatch agent or collector listens on for OTLP over HTTP. CloudWatch logs also need a log group and log stream, so check how your agent or collector sets those. [CloudWatch OTLP endpoints](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTLPEndpoint.html)
+
+### Grafana
+
+There are three ways to use it with Connect:
+
+- **Show a dashboard inside Connect.** Set `DashboardURL` and the Metrics page in the Connect dashboard displays it in an iframe:
+
+  ```
+  [Metrics]
+  DashboardURL = "http://grafana:3000/d/DASHBOARD_UID/?kiosk&theme=light"
+  ```
+
+  Grafana has to allow embedding for this to work.
+- **Scrape Connect's Prometheus endpoint.** Set `Metrics.PrometheusListen` (for example `:3232`) and add Connect as a target in Prometheus. Connect doesn't require authentication on this endpoint and it exposes content and user GUIDs, so restrict it with a firewall or bind it to an internal interface. Connect only supports HTTP for this endpoint.
+- **Send OpenTelemetry to Grafana.** Use an `OTLPEndpoint` pointing at Grafana Alloy or an OpenTelemetry Collector, or at Grafana Cloud's OTLP endpoint with an `Authorization: Basic ...` header in `EncryptedHeader`. Grafana's docs say to use Alloy or a collector for production rather than pushing straight from the application.
+
+Connect's OpenTelemetry overview page links a ready-made Grafana dashboard. [Metrics.DashboardURL](https://docs.posit.co/connect/admin/appendix/configuration/index.html#Metrics.DashboardURL), [Operational metrics (Prometheus)](https://docs.posit.co/connect/admin/operational-metrics/index.html#prometheus-metrics), [Connect OpenTelemetry overview](https://docs.posit.co/connect/admin/opentelemetry/index.html), [Grafana Cloud OTLP](https://grafana.com/docs/grafana-cloud/send-data/otlp/send-data-otlp/)
+
+## Application logs
+
+By default Connect writes each content item's stdout and stderr under `/var/lib/rstudio-connect/jobs/`, and cleans them up automatically (completed jobs are kept for 30 days or up to 1,000 per content item by default). To get them somewhere Splunk can read, Connect has a `Logging.ContentLog` setting that can write content output to a file. You can then point the same forwarder at that file. I haven't checked what format that file uses. [Content logs](https://docs.posit.co/connect/admin/logging/index.html#content-logs), [Application logs on disk](https://docs.posit.co/connect/admin/directories/index.html#application-logs)
+
+## For publishers
+
+Publishers can already see how their own content is used. This page shows how to pull usage data (who viewed it, how often and when): [Viewing content usage information](https://docs.posit.co/connect/cookbook/metrics/viewing-content-usage-information/)
+
+Publishers can also add OpenTelemetry to their apps for custom telemetry: [Shiny and OpenTelemetry](https://shiny.posit.co/r/articles/improve/opentelemetry/)
+
+## Other options
+
+- **Chronicle** (included with Connect, Workbench and Package Manager) is usage reporting. It collects users and roles, active users and licensed seats, content and content usage per user, Workbench sessions and jobs, and Package Manager downloads and logins, stored as Parquet files. [Chronicle admin guide](https://docs.posit.co/chronicle/index.html)
+- **Prometheus metrics from Connect** are health and performance numbers: active sessions, visits per user, job queue depth, and HTTP request counts and timings. [Operational metrics](https://docs.posit.co/connect/admin/operational-metrics/index.html)
+- **OpenTelemetry** sends Connect's logs, traces and metrics to a collector or an observability tool (see the Datadog, CloudWatch and Grafana sections above). It is also Posit's recommended replacement for the old CPU and RAM graphs. [OTLPEndpoint settings](https://docs.posit.co/connect/admin/appendix/configuration/index.html#OTLPEndpoint), [Getting started with OpenTelemetry](https://docs.posit.co/connect/admin/opentelemetry/getting-started.html)
+
+## Retention for Chronicle and OpenTelemetry
+
+- **Chronicle** keeps data in tiers, and you can set each one in days in a `chronicle-local.gcfg` file next to the main Chronicle config, then restart Chronicle. The defaults are 7 days for `HourlyRetainDays`, 30 for `DailyRetainDays` and 730 for `CuratedRetainDays`. Setting a tier to `0` keeps it indefinitely. If Chronicle stores to S3, use S3 lifecycle rules instead. [Chronicle LocalStorage settings](https://docs.posit.co/chronicle/appendix/library/advanced-configuration.html#localstorage)
+- **OpenTelemetry:** Connect's own settings (`PersistenceMaxDays`, default 30, plus `PersistenceNumBackups` and `PersistenceMaxSizeMb`) only apply to the local signal files it writes. If you export to a collector, the collector's backend decides how long data is kept. [OpenTelemetry settings](https://docs.posit.co/connect/admin/appendix/configuration/index.html#OpenTelemetry.Settings)
+

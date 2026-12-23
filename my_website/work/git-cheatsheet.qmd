@@ -1,0 +1,48 @@
+---
+title: "Git cheatsheet"
+description: "yet another one"
+author: "Lisa"
+date: "2026-12-25"
+format:
+  html:
+    code-fold: true
+    code-summary: "Show the code"
+editor: source
+toc: true
+image: "img/"
+draft: false
+freeze: true
+filters:
+   - lightbox
+lightbox: auto
+categories:
+  - Posit
+---
+
+**1. Set your Git identity**
+
+git config --global [user.name](http://user.name/) "First Last"
+git config --global user.email "<email on your GitHub account>"
+
+**2. Choose where Git keeps your PAT (pick one)**
+
+git config --global credential.helper 'cache --timeout=10000000'   # in memory only, not saved to disk
+git config --global credential.helper store                        # saved to disk
+
+**3. Save your PAT (pick one)**
+
+- From R: run this and paste your PAT when prompted. It walks you through setting your PAT.
+    
+    install.packages("gitcreds")
+    gitcreds::gitcreds_set()
+    
+- Using only Git: run this, then enter your GitHub username and paste your PAT as the password when asked.
+    
+    git ls-remote [https://github.com/ORG/REPO.git](https://github.com/ORG/REPO.git)
+    
+
+**4. Test access to the repo**
+
+git ls-remote [https://github.com/ORG/REPO.git](https://github.com/ORG/REPO.git)
+
+If it lists branches without asking for your PAT, you're set. Then try cloning the repo.
