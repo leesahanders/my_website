@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.23">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Lisa">
+<meta name="dcterms.date" content="2026-12-23">
+<meta name="description" content="My favorite links and resources">
+
+<title>The state of performant data: 2026 – Lisa Anders - questionable.quarto</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../images/leafey-48.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-1fe81d0376b2c50856e68e651e390326.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-6f6599830d51be977da3b6af758f8eff.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-1fe81d0376b2c50856e68e651e390326.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-e91c052eb570edf2d22681b9d732e88e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-41747d4fbeb8042c449695184b3e5aec.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-e91c052eb570edf2d22681b9d732e88e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title"><span class="icon-upper">LISA ANDERS</span><span class="icon-sep"></span><span class="icon-lower">questionable.quarto</span></span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-stuff" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-fa-database" role="img">
+</i> 
+ <span class="menu-text">Stuff</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-stuff">    
+        <li>
+    <a class="dropdown-item" href="https://questionable.quarto.pub/posts/">
+ <span class="dropdown-text">Blog / Projects</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lists.html">
+ <span class="dropdown-text">Lists</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../presentations.html">
+ <span class="dropdown-text">Presentations</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://questionable.quarto.pub/recipes/">
+ <span class="dropdown-text">Recipes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../work.html">
+ <span class="dropdown-text">Technical writeups</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../site_map.html"> 
+<span class="menu-text">Site Map</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/leesahanders/my_website"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">The state of performant data: 2026</h1>
+                  <div>
+        <div class="description">
+          My favorite links and resources
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">Posit</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p>Lisa </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">December 23, 2026</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#three-questions-that-decide-most-of-it" id="toc-three-questions-that-decide-most-of-it" class="nav-link active" data-scroll-target="#three-questions-that-decide-most-of-it">Three questions that decide most of it</a></li>
+  <li><a href="#the-layers" id="toc-the-layers" class="nav-link" data-scroll-target="#the-layers">The layers</a>
+  <ul class="collapse">
+  <li><a href="#storage-format" id="toc-storage-format" class="nav-link" data-scroll-target="#storage-format">Storage format</a></li>
+  <li><a href="#wire-format" id="toc-wire-format" class="nav-link" data-scroll-target="#wire-format">Wire format</a></li>
+  <li><a href="#local-engine" id="toc-local-engine" class="nav-link" data-scroll-target="#local-engine">Local engine</a></li>
+  <li><a href="#what-stays-in-the-database" id="toc-what-stays-in-the-database" class="nav-link" data-scroll-target="#what-stays-in-the-database">What stays in the database</a></li>
+  <li><a href="#who-the-query-runs-as" id="toc-who-the-query-runs-as" class="nav-link" data-scroll-target="#who-the-query-runs-as">Who the query runs as</a></li>
+  <li><a href="#when-it-runs" id="toc-when-it-runs" class="nav-link" data-scroll-target="#when-it-runs">When it runs</a></li>
+  </ul></li>
+  <li><a href="#where-should-the-computation-happen" id="toc-where-should-the-computation-happen" class="nav-link" data-scroll-target="#where-should-the-computation-happen">Where should the computation happen</a></li>
+  <li><a href="#duckdb" id="toc-duckdb" class="nav-link" data-scroll-target="#duckdb">DuckDB</a>
+  <ul class="collapse">
+  <li><a href="#the-server-shaped-version" id="toc-the-server-shaped-version" class="nav-link" data-scroll-target="#the-server-shaped-version">The server-shaped version</a></li>
+  </ul></li>
+  <li><a href="#pins-and-where-it-stops" id="toc-pins-and-where-it-stops" class="nav-link" data-scroll-target="#pins-and-where-it-stops">pins, and where it stops</a></li>
+  <li><a href="#measure-before-you-change-any-of-this" id="toc-measure-before-you-change-any-of-this" class="nav-link" data-scroll-target="#measure-before-you-change-any-of-this">Measure before you change any of this</a></li>
+  <li><a href="#resources" id="toc-resources" class="nav-link" data-scroll-target="#resources">Resources</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+
+
+<p>Your data keeps growing and your dashboard keeps getting slower. This comes up in nearly every conversation I have about data strategy, and it almost never has one answer. What helps is a way to break the problem into layers, so you can tell which layer is actually slow and what your options are at that layer. This is my working set of notes and links.</p>
+<section id="three-questions-that-decide-most-of-it" class="level2">
+<h2 class="anchored" data-anchor-id="three-questions-that-decide-most-of-it">Three questions that decide most of it</h2>
+<p>Before reaching for a tool, answer these for each dataset:</p>
+<ul>
+<li><strong>How fresh does it have to be?</strong> Live to the second, or good as of this morning? This one question rules out or rules in half the options.</li>
+<li><strong>How big is the thing a user actually looks at?</strong> Not the size of the source table. The size of the result on the screen. These are usually different by several orders of magnitude, and that gap is where the performance is hiding.</li>
+<li><strong>Does the app only read, or does it write back?</strong> Writing back is a different problem with different tools, and it is the one most likely to push you toward a real database.</li>
+</ul>
+<p>If you answer those three honestly, the right pattern usually picks itself.</p>
+</section>
+<section id="the-layers" class="level2">
+<h2 class="anchored" data-anchor-id="the-layers">The layers</h2>
+<p>It helps me to think of a chain from where the bytes sit to what the user sees. Each link can be the slow one, and each has its own set of choices.</p>
+<section id="storage-format" class="level3">
+<h3 class="anchored" data-anchor-id="storage-format">Storage format</h3>
+<p>How the bytes sit on disk or in object storage. Parquet is the default worth knowing: columnar, compressed, and it stores types and statistics so a reader can skip whole chunks of a file without opening them. CSV loses types and forces a full scan. RDS is fine for one R user and a dead end for anything else.</p>
+<p>Partitioning matters as much as format. A dataset split into directories by date or team means a query that filters on date only reads the matching files. Jumping Rivers has the clearest writing on this: <a href="https://www.jumpingrivers.com/blog/parquet-file-format-big-data-r/">Understanding the Parquet file format</a> and <a href="https://www.jumpingrivers.com/blog/arrow-rds-parquet-comparison/">Parquet vs the RDS Format</a>.</p>
+</section>
+<section id="wire-format" class="level3">
+<h3 class="anchored" data-anchor-id="wire-format">Wire format</h3>
+<p>How data moves from the database to your session. This is the layer people forget. A traditional ODBC or JDBC driver hands back rows one at a time, and your client reassembles them into a columnar structure. On a large result set that conversion can cost more than the query did.</p>
+<p><a href="https://arrow.apache.org/adbc/">ADBC</a> is the alternative: Arrow-native database access, where results come back already in Arrow columnar format, so the copies and conversions go away. There are drivers for Snowflake, PostgreSQL, BigQuery, Redshift, Databricks and SQL Server. In R the entry point is <a href="https://arrow.apache.org/adbc/current/r/adbcdrivermanager/">adbcdrivermanager</a>, which is honest about being a low-level developer-facing interface.</p>
+<p>A caveat worth holding onto: ADBC optimizes getting data in and out of a database. If your complaint is that a dashboard feels sluggish once the data is already loaded, ADBC is the wrong layer and will not help. It is excellent when the bottleneck is genuinely transfer time, and the clearest case is bulk writes, where row-by-row inserts through a traditional driver are often the slowest thing in a pipeline by a wide margin. I have not found a good published benchmark comparing ADBC to ODBC, so treat the gains as something to measure on your own data rather than a number to quote.</p>
+</section>
+<section id="local-engine" class="level3">
+<h3 class="anchored" data-anchor-id="local-engine">Local engine</h3>
+<p>What computes once the data is on your side. In-memory data frames are the default and work until they do not. Above that there are two serious options.</p>
+<p><a href="https://arrow.apache.org/docs/r/articles/dataset.html">arrow</a> lets you write dplyr against a directory of parquet files. The verbs record what you asked for and do not evaluate until you call <code>collect()</code>, and all the work is pushed down to the individual data files. It reads parquet from S3 directly. The caveat from the docs is worth saying out loud: the Dataset API offers no transaction support and no ACID guarantees. It is a reader, not a database.</p>
+<p>Two things that bite people here. First, schema drift. For a directory or a vector of file paths, <a href="https://arrow.apache.org/docs/r/reference/open_dataset.html"><code>open_dataset()</code></a> defaults <code>unify_schemas</code> to <code>FALSE</code>, and the docs say that when it is <code>FALSE</code>, “only the first fragment will be inspected for its schema.” That is the fast path, and it assumes every file matches. If a column changed type three months into your partitioned dataset, you will not find out from an error. Set <code>unify_schemas = TRUE</code> when you are not certain, and accept the slower open.</p>
+<p>Second, where the files actually live. Parquet on a network mount means your dashboard’s availability is now the mount’s availability. A read that normally takes a second will hang indefinitely if the mount is missing or unresponsive from the server running the content, and it will not look like a data problem when it happens. Object storage or local disk avoids a failure mode that is genuinely unpleasant to debug.</p>
+<p><a href="https://duckdb.org/">DuckDB</a> is the other, and it gets its own section below.</p>
+</section>
+<section id="what-stays-in-the-database" class="level3">
+<h3 class="anchored" data-anchor-id="what-stays-in-the-database">What stays in the database</h3>
+<p>The cheapest query is the one whose results never leave the warehouse. <a href="https://dbplyr.tidyverse.org/">dbplyr</a> translates dplyr to SQL and runs it where the data lives, so you pull back the summary instead of the source. If a dashboard shows twelve monthly totals, there is no reason for ten million rows to cross the network.</p>
+<p><a href="https://ggsql.org/">ggsql</a> is a newer and stranger take on the same idea. It is not an R package. It is a SQL language extension that adds a grammar-of-graphics vocabulary to SQL itself, with clauses like <code>VISUALISE ... AS x/y/color</code> and <code>DRAW</code>. All calculations are pushed to the database so you only extract what is needed for the visual. It is in beta and works against DuckDB, SQLite, MotherDuck, PostgreSQL, Redshift and ODBC.</p>
+</section>
+<section id="who-the-query-runs-as" class="level3">
+<h3 class="anchored" data-anchor-id="who-the-query-runs-as">Who the query runs as</h3>
+<p>Easy to treat as a security detail and then discover it is a performance and architecture constraint. If every user queries as a shared service account, you can cache aggressively because everyone sees the same results. If each user queries as themselves through an OAuth integration, your cache has to be per-user or it leaks. Decide this early, because it changes what the rest of the stack can do. See <a href="https://solutions.posit.co/connections/db/best-practices/deployment/">Securing deployed content and data access patterns</a>.</p>
+</section>
+<section id="when-it-runs" class="level3">
+<h3 class="anchored" data-anchor-id="when-it-runs">When it runs</h3>
+<p>The last layer, and the one with the best return. Work done at 3am on a schedule costs the user nothing at 9am. A scheduled job that writes a summary table, a parquet extract, or a pin turns an expensive live query into a cheap read. <a href="https://solutions.posit.co/operations/scheduling/">Options for scheduling data science tasks</a> covers the mechanics.</p>
+</section>
+</section>
+<section id="where-should-the-computation-happen" class="level2">
+<h2 class="anchored" data-anchor-id="where-should-the-computation-happen">Where should the computation happen</h2>
+<p>Here is the ladder I walk, cheapest first. Try each rung before the next one.</p>
+<ol type="1">
+<li><strong>Push the aggregation into the warehouse.</strong> dbplyr against Redshift, Snowflake, Athena or whatever you have, returning small results. No new infrastructure, no new format, no copy of the data to keep in sync.</li>
+<li><strong>Schedule an extract to parquet and read it with arrow.</strong> Good when the source is slow or expensive to query, and the data only needs to be fresh daily. You now own a copy, which is a real cost.</li>
+<li><strong>Use pins for small cached objects.</strong> A nightly summary, a trained model, a lookup table. Simple and very fast to read.</li>
+<li><strong>Put DuckDB in front of the files.</strong> For larger-than-memory analytical work where you want SQL performance with dplyr syntax.</li>
+<li><strong>Run a real database.</strong> Postgres when you are writing back or need transactions. A columnar server like ClickHouse for high-volume event or telemetry data with many concurrent readers. Your existing warehouse when governance or row-level security is the actual requirement. This rung is infrastructure you have to operate, so it should be a decision about the platform, not a fix for one dashboard.</li>
+</ol>
+<p>Most teams jump to rung four because it is the interesting one, when rung one would have solved it. The fastest fix is usually not sending the data in the first place.</p>
+</section>
+<section id="duckdb" class="level2">
+<h2 class="anchored" data-anchor-id="duckdb">DuckDB</h2>
+<p>DuckDB has earned the attention it is getting. It is an in-process analytical database, so there is no server to run, and it reads parquet and CSV directly from disk or S3 without importing anything first. For a Shiny app sitting on a few hundred million rows of parquet, it turns a question that used to need a warehouse into a local file read.</p>
+<p>For R users, <a href="https://duckplyr.tidyverse.org/">duckplyr</a> is the easiest entry point: dplyr syntax, DuckDB underneath, falling back to regular dplyr when it hits something it cannot translate. The tidyverse blog ran it on the 6,001,215-row TPC-H <code>lineitem</code> table and measured a median of 611.6ms for dplyr against 72.3ms for duckplyr. That is a real gap, and it comes with no change to how you write the code.</p>
+<p>The more interesting number comes from outside Posit. David Schoch’s <a href="https://blog.schochastics.net/posts/2025-03-10_practical-benchmark-duckplyr/">practical benchmark of duckplyr</a> runs a grouped summarise and a join over about 1.24 million rows of football results, comparing dplyr, duckplyr, data.table, polars, tidypolars and collapse. duckplyr wins both, and the ordering is the part worth sitting with: on the summarise it is roughly 9 times faster than data.table and about 50 times faster than dplyr, and on the join it is roughly 6 times faster than data.table and 30 times faster than dplyr. The absolute timings are not directly comparable between his two tables, so I would quote the ratios and not the milliseconds.</p>
+<p>That matters because of a move I see teams make a lot. An app is slow, so the team rewrites it away from the tidyverse and into data.table, which is a large and permanent cost in readability and in who on the team can maintain the code. This benchmark says that rewrite buys you less than changing the engine underneath while keeping the dplyr code exactly as it is. Schoch is explicit that this is not a rigorous analysis and is tailored to his own use case, so treat it as a strong hint rather than proof. But it is a hint pointing away from an expensive rewrite.</p>
+<p>If you want something current rather than a snapshot, the <a href="https://duckdblabs.github.io/db-benchmark/">database-like ops benchmark</a> is the one to watch. It started at H2O.ai, who stopped maintaining it in 2021, and DuckDB Labs picked it up in 2023. It runs groupby and join over 0.5 GB, 5 GB and 50 GB, which is 10 million to 1 billion rows, across dplyr, data.table, DuckDB, Polars, ClickHouse, Spark and others. The most recent report was generated on 25 November 2026 and the run took about 71 hours. Two caveats: results now refresh when someone opens a pull request rather than on a schedule, and the benchmark is maintained by a party with an interest in the outcome, which does not make it wrong but is worth knowing.</p>
+<p>I would also resist concluding that duckplyr is simply the fastest thing in R. It is not, consistently. Different benchmarks disagree, and the disagreement is informative: the winner depends on the operation, on the size, and most of all on whether the data is already sitting in memory or still on disk. DuckDB’s advantage is largest when it can read files directly and skip work, which is the case most dashboards are actually in. For data already loaded in a session, <code>collapse</code> and Polars both post very strong numbers and sometimes win outright. This is the ordinary situation with benchmarks, which is why the only one that settles an argument is the one you run on your data.</p>
+<p>A few things worth knowing before going all in:</p>
+<ul>
+<li><strong>It is not a replacement for your warehouse.</strong> It is a very good local engine. Governance, concurrent writes, row-level security and the rest still live upstream.</li>
+<li><strong>Concurrency is limited.</strong> One process writing at a time. For a read-only dashboard over files this does not matter. For anything collecting user input, it does.</li>
+<li><strong>It is showing up inside other products.</strong> AWS announced <a href="https://aws.amazon.com/athena/">Athena powered by DuckDB</a> in preview on 1 December 2026, in five regions. DuckDB’s own <a href="https://duckdb.org/2026/12/01/duckdb-scales">DuckDB Scales</a> post is the better read on where this is going.</li>
+<li><strong>Parquet is still the thing that matters.</strong> DuckDB is fast partly because it reads good files well. If you fix nothing else, fix the format and the partitioning, and you keep the benefit whichever engine you choose later.</li>
+</ul>
+<p>The honest summary: DuckDB is the best default local engine right now, and that is a different claim from “move everything to DuckDB.”</p>
+<section id="the-server-shaped-version" class="level3">
+<h3 class="anchored" data-anchor-id="the-server-shaped-version">The server-shaped version</h3>
+<p>If the answer to “how big is the source” is genuinely enormous and many people query it at once, the same columnar idea exists as a server you run. <a href="https://clickhouse.com/docs/concepts/why-clickhouse-is-so-fast">ClickHouse</a> is the one people mean most often. It is the opposite trade from DuckDB: real infrastructure to operate, in exchange for concurrency, scale and a thing that lives independently of any one analyst’s session.</p>
+<p>I would not reach for it to fix a slow dashboard. It is an answer to “our warehouse is too slow and too expensive for the analytical queries we run constantly,” which is a platform decision, not an app decision. For R there is <a href="https://cran.r-project.org/package=RClickhouse">RClickhouse</a> on CRAN, and Python has an <a href="https://clickhouse.com/docs/integrations/python">official client</a>. Worth knowing it exists so you can recognize when someone has correctly picked it, and when they have brought a database server to a <code>bindCache()</code> problem.</p>
+</section>
+</section>
+<section id="pins-and-where-it-stops" class="level2">
+<h2 class="anchored" data-anchor-id="pins-and-where-it-stops">pins, and where it stops</h2>
+<p><a href="https://pins.rstudio.com/articles/pins.html">pins</a> is great for one specific job. A scheduled process computes something once, writes it, and a group of apps read it fast. A nightly summary, a model object, a lookup table. On Connect, <a href="https://pins.rstudio.com/articles/posit-connect.html"><code>pin_reactive_read()</code></a> is the pattern: a scheduled report writes the pin, the app reads it reactively, and the data only changes when <code>pin_write()</code> runs.</p>
+<p>It stops working on size and on concurrency, and both limits are documented.</p>
+<p>On size, the vignette says not to use pins with files over 500 MB, and adds that routinely pinning data larger than that means you should reconsider your data engineering pipeline. Most boards move pins over HTTP, which is why.</p>
+<p>On concurrency, it is blunter: pins cannot manage concurrent writes, because the package reads and writes whole files. The docs name the exact anti-pattern as a Shiny app that collects data from users who may be using the app at the same time. If you are writing back, you want a database, and for most apps that means Postgres. This is rung five, and it is the one case where I would skip straight to it rather than work up the ladder, because no amount of caching fixes a write conflict.</p>
+<p>pins does support parquet. The R types are <code>rds</code>, <code>csv</code>, <code>parquet</code>, <code>arrow</code>, <code>json</code> and <code>qs2</code>, parquet goes through nanoparquet, and the docs call it an excellent choice for storing tabular data. Python supports <code>csv</code>, <code>arrow</code>, <code>parquet</code>, <code>joblib</code> and <code>json</code>. There is no published benchmark, so I would not promise anyone a speed number.</p>
+<p>One related thing that surprises people: Posit Connect has no server-side data cache. The <a href="https://docs.posit.co/connect/admin/server-management/runtime-caches/index.html">runtime caches</a> hold R packages and Python environments, not data. There is a persistent per-content directory under <code>app-data</code>, but the content manages it itself and Connect offers publishers no way to empty it. Caching data is the app author’s job. Connect provides the disk.</p>
+</section>
+<section id="measure-before-you-change-any-of-this" class="level2">
+<h2 class="anchored" data-anchor-id="measure-before-you-change-any-of-this">Measure before you change any of this</h2>
+<p>Everything above is architecture. A lot of slow dashboards are not architecture problems.</p>
+<p>There are many ways to be slow, and they do not all have the same fix. Worth separating two of them early, because they pull in opposite directions. One is “this computation takes too long,” which everything above is about. The other is “the app feels unresponsive while it works,” which is a different complaint and sometimes has a cheaper answer. An app can be made to <em>feel</em> faster without the computation finishing any sooner, by not blocking the interface while it runs. <a href="https://mirai.r-lib.org/">mirai</a> moves the work off the main process so Shiny stays free to accept interactions. If users are complaining that the whole app freezes when one person clicks something, that is the fix, and no amount of parquet will produce it.</p>
+<p><a href="https://profvis.r-lib.org/">profvis</a> tells you where the time goes for one user. <a href="https://rstudio.github.io/shinyloadtest/">shinyloadtest</a> tells you what happens with twenty. They answer different questions and teams reach for the second when they have the first. Start by asking whether the app is slow for one person or only slow when several people are on it, because the fix is completely different.</p>
+<p>On the Shiny side, <a href="https://shiny.posit.co/r/articles/improve/caching/"><code>bindCache()</code></a> is the highest-value change most apps have not made. <a href="https://mastering-shiny.org/performance.html">Mastering Shiny, chapter 23</a> is still the best single read on the topic.</p>
+<p>A note on async, because advice here has aged. <a href="https://shiny.posit.co/r/articles/improve/nonblocking/">ExtendedTask</a> landed in Shiny 1.8.1 in March 2024. It does not replace promises, it is built on them, and direct async still has its uses. The distinction that matters: the older promises approach does not make an app more responsive for a single user, only for multiple concurrent users. If you have one analyst watching one slow dashboard, older articles may point you at a technique that explicitly does not fix your case. <a href="https://rstudio.github.io/promises/">promises</a> now treats mirai as the default starting point, with future described as the alternative that pre-dates it.</p>
+<p>There is one more option that does not fit neatly into the layers, and it is often the right one: take the heavy work out of the Shiny process entirely. Move it behind an API with <a href="https://www.rplumber.io/">plumber</a>, called with <a href="https://httr2.r-lib.org/">httr2</a> and ideally from inside mirai so the request itself does not block, and the app becomes a thin client that asks for a result. You get to scale, cache and restart that work independently of the dashboard, and the same endpoint can serve a notebook, a scheduled job or another team. It is more moving parts, so it is not a first move, but it is the structural fix when an app is slow because it is doing something that was never really the app’s job.</p>
+</section>
+<section id="resources" class="level2">
+<h2 class="anchored" data-anchor-id="resources">Resources</h2>
+<p><strong>Formats and files</strong></p>
+<ul>
+<li><a href="https://www.jumpingrivers.com/blog/parquet-file-format-big-data-r/">Understanding the Parquet file format</a></li>
+<li><a href="https://www.jumpingrivers.com/blog/arrow-rds-parquet-comparison/">Parquet vs the RDS Format</a></li>
+<li><a href="https://www.jumpingrivers.com/blog/arrow-reading-writing-feather-hive-parquet/">Reading and Writing Data with {arrow}</a></li>
+<li><a href="https://arrow.apache.org/docs/r/articles/dataset.html">arrow datasets: dplyr pushed down to parquet, including on S3</a></li>
+<li><a href="https://www.jumpingrivers.com/blog/large-spatial-data-r-sql/">Reading large spatial data</a>, where the pattern generalizes well past spatial</li>
+</ul>
+<p><strong>DuckDB</strong></p>
+<ul>
+<li><a href="https://duckdb.org/docs/stable/clients/r">DuckDB R client</a></li>
+<li><a href="https://duckplyr.tidyverse.org/">duckplyr</a>, dplyr syntax over DuckDB</li>
+<li><a href="https://posit.co/blog/duckplyr-dplyr-powered-by-duckdb">duckplyr: dplyr Powered by DuckDB</a>, a collaboration between the dplyr team, cynkra and DuckDB</li>
+<li><a href="https://posit.co/blog/databases-with-posit#duckdb">Databases with Posit</a>, which walks through DuckDB, Snowflake and Databricks</li>
+<li><a href="https://duckdb.org/2024/10/09/analyzing-open-government-data-with-duckplyr">Analyzing open government data with duckplyr</a></li>
+<li><a href="https://duckdb.org/2026/12/01/duckdb-scales">DuckDB Scales</a></li>
+<li><a href="https://duckdb.org/docs/current/connect/concurrency">DuckDB concurrency docs</a>, a short read and worth doing before you commit to it</li>
+<li><a href="https://opensource.posit.co/events/duckcon7/">DuckCon #7</a>, recordings worth a browse</li>
+<li><a href="https://opensource.posit.co/">Posit Open Source</a>, where you can see this in shipped form: Positron’s Data Explorer and Data Connections are DuckDB-backed</li>
+<li><a href="https://clickhouse.com/docs/concepts/why-clickhouse-is-so-fast">Why ClickHouse is so fast</a>, for when the columnar idea needs to be a server instead of a file</li>
+</ul>
+<p><strong>Learning DuckDB</strong></p>
+<ul>
+<li><a href="https://motherduck.com/duckdb-book-brief/">DuckDB in Action</a>, the Manning book, free PDF from MotherDuck. Chapter 9 covers building and deploying data apps. Also on <a href="https://www.oreilly.com/library/view/duckdb-in-action/9781633437258/">O’Reilly</a></li>
+<li><a href="https://www.datacamp.com/code-along/introduction-to-duckdb-sql">Introduction to DuckDB SQL</a>, a free DataCamp code-along</li>
+<li><a href="https://motherduck.com/">MotherDuck</a>, if you want DuckDB as a hosted service rather than a file</li>
+</ul>
+<p><strong>Benchmarks</strong></p>
+<ul>
+<li><a href="https://duckdblabs.github.io/db-benchmark/">Database-like ops benchmark</a>, the one that gets re-run. groupby and join from 10 million to 1 billion rows, across dplyr, data.table, DuckDB, Polars, ClickHouse and Spark</li>
+<li><a href="https://blog.schochastics.net/posts/2025-03-10_practical-benchmark-duckplyr/">A practical benchmark of duckplyr</a>, independent, at a size closer to what most teams actually have</li>
+</ul>
+<p><strong>Keeping work in the database</strong></p>
+<ul>
+<li><a href="https://dbplyr.tidyverse.org/">dbplyr</a></li>
+<li><a href="https://ggsql.org/">ggsql</a></li>
+<li><a href="https://arrow.apache.org/adbc/">ADBC</a> and <a href="https://arrow.apache.org/adbc/current/r/adbcdrivermanager/">adbcdrivermanager</a></li>
+<li><a href="https://solutions.posit.co/connections/db/best-practices/deployment/">Securing deployed content, data access patterns</a></li>
+<li><a href="https://solutions.posit.co/operations/scheduling/">Options for scheduling data science tasks</a></li>
+</ul>
+<p><strong>pins and Connect</strong></p>
+<ul>
+<li><a href="https://pins.rstudio.com/articles/pins.html">How and what to store as a pin</a>, including the size and concurrency guidance</li>
+<li><a href="https://pins.rstudio.com/articles/posit-connect.html">Using pins with Posit Connect</a></li>
+<li><a href="https://docs.posit.co/connect/admin/server-management/runtime-caches/index.html">Connect runtime caches</a>, which hold packages, not data</li>
+<li><a href="https://docs.posit.co/connect/admin/directories/index.html">Connect files and directories</a></li>
+</ul>
+<p><strong>Making a Shiny app faster</strong></p>
+<ul>
+<li><a href="https://shiny.posit.co/r/articles/improve/performance/">Shiny performance guide</a></li>
+<li><a href="https://shiny.posit.co/r/articles/improve/caching/">Using caching in Shiny</a> and the <a href="https://shiny.posit.co/r/reference/shiny/latest/bindcache"><code>bindCache()</code> reference</a></li>
+<li><a href="https://mastering-shiny.org/performance.html">Mastering Shiny, chapter 23: Performance</a></li>
+<li><a href="https://shiny.posit.co/r/articles/improve/nonblocking/">Non-blocking operations with ExtendedTask</a></li>
+<li><a href="https://shiny.posit.co/r/articles/improve/opentelemetry/">OpenTelemetry in Shiny</a>, for measuring real performance and user behavior in production, and the <a href="https://opensource.posit.co/blog/2025-12-10_shiny-r-1.12/">release post</a> that introduced it</li>
+<li><a href="https://mirai.r-lib.org/">mirai</a>, for moving work off the main process</li>
+<li><a href="https://www.rplumber.io/">plumber</a>, for moving work out of the app entirely</li>
+</ul>
+<p><strong>Diagnosing</strong></p>
+<ul>
+<li><a href="https://profvis.r-lib.org/">profvis</a></li>
+<li><a href="https://rstudio.github.io/shinyloadtest/">shinyloadtest</a></li>
+<li><a href="https://www.jumpingrivers.com/blog/five-preflight-checks-dashboard/">Five Pre-flight Checks for Your Dashboard</a></li>
+<li><a href="https://www.jumpingrivers.com/blog/dplyr-debugging-posit-diffify/">Sluggish system or client code?</a></li>
+<li>Shiny start-up profiling with Google Lighthouse: <a href="https://www.jumpingrivers.com/blog/shiny-app-start-up-google-lighthouse-part-1/">part 1</a>, <a href="https://www.jumpingrivers.com/blog/shiny-app-start-up-google-lighthouse-part-2/">part 2</a>, <a href="https://www.jumpingrivers.com/blog/shiny-app-start-up-google-lighthouse-part-3/">part 3</a></li>
+</ul>
+<p><strong>Worked examples from people who do this for a living</strong></p>
+<ul>
+<li>Jumping Rivers on <a href="https://www.jumpingrivers.com/blog/who-shiny-covid-maintenance-continuous-integration/">keeping the WHO/Europe COVID-19 app fast as its data grew</a></li>
+<li>Appsilon on <a href="https://www.appsilon.com/case-studies/critical-apps-wait-time-from-7-minutes-to-30-seconds">taking an app from 7 minutes to 30 seconds</a></li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/questionable\.quarto\.pub\/blog");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

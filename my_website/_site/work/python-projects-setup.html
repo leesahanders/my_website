@@ -412,6 +412,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#troubleshooting" id="toc-troubleshooting" class="nav-link" data-scroll-target="#troubleshooting">Troubleshooting</a>
   <ul class="collapse">
   <li><a href="#issues-with-python-not-being-on-path" id="toc-issues-with-python-not-being-on-path" class="nav-link" data-scroll-target="#issues-with-python-not-being-on-path">Issues with Python not being on path</a></li>
+  <li><a href="#running-out-of-memory" id="toc-running-out-of-memory" class="nav-link" data-scroll-target="#running-out-of-memory">Running out of memory</a></li>
   </ul></li>
   <li><a href="#resources" id="toc-resources" class="nav-link" data-scroll-target="#resources">Resources</a></li>
   </ul>
@@ -570,6 +571,10 @@ python3 -m pip install -r requirements.txt</code></pre>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">PATH</span><span class="op">=</span>/opt/python/3.11.9/bin:<span class="va">$PATH</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Check for the available python versions (if typically installed):</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-ld</span> /opt/python/<span class="pp">*</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="running-out-of-memory" class="level3">
+<h3 class="anchored" data-anchor-id="running-out-of-memory">Running out of memory</h3>
+<p>Clean up old files and caches in your home directory. Run <code>uv cache clean</code> and <code>pip cache purge</code>.</p>
 </section>
 </section>
 <section id="resources" class="level2">

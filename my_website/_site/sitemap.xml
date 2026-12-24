@@ -5,8 +5,12 @@
     <lastmod>2025-08-22T16:06:36.862Z</lastmod>
   </url>
   <url>
-    <loc>https://questionable.quarto.pub/blog/work/workbench-custom-login.html</loc>
-    <lastmod>2025-08-22T16:06:36.888Z</lastmod>
+    <loc>https://questionable.quarto.pub/blog/work/workbench-custom-oauth-github.html</loc>
+    <lastmod>2026-12-09T19:17:19.923Z</lastmod>
+  </url>
+  <url>
+    <loc>https://questionable.quarto.pub/blog/work/workbench-connect-okta-helm.html</loc>
+    <lastmod>2026-12-17T15:46:43.409Z</lastmod>
   </url>
   <url>
     <loc>https://questionable.quarto.pub/blog/work/workbench-auth-overview.html</loc>
@@ -17,48 +21,56 @@
     <lastmod>2026-05-07T17:23:48.616Z</lastmod>
   </url>
   <url>
-    <loc>https://questionable.quarto.pub/blog/work/system-dependencies-r.html</loc>
-    <lastmod>2025-08-22T16:06:36.887Z</lastmod>
+    <loc>https://questionable.quarto.pub/blog/work/validation.html</loc>
+    <lastmod>2026-10-08T15:19:01.330Z</lastmod>
   </url>
   <url>
-    <loc>https://questionable.quarto.pub/blog/work/shiny-apps-and-analytics.html</loc>
+    <loc>https://questionable.quarto.pub/blog/work/Snowflake-managed-credentials-examples.html</loc>
+    <lastmod>2026-05-07T17:19:32.777Z</lastmod>
+  </url>
+  <url>
+    <loc>https://questionable.quarto.pub/blog/work/sharepoint-oh-no.html</loc>
     <lastmod>2025-08-22T16:06:36.886Z</lastmod>
   </url>
   <url>
-    <loc>https://questionable.quarto.pub/blog/work/sharepoint-access.html</loc>
-    <lastmod>2026-09-17T17:46:09.998Z</lastmod>
+    <loc>https://questionable.quarto.pub/blog/work/securing-credentials.html</loc>
+    <lastmod>2025-08-22T16:06:36.886Z</lastmod>
   </url>
   <url>
-    <loc>https://questionable.quarto.pub/blog/work/secrets-and-pinning-files.html</loc>
-    <lastmod>2025-08-22T16:06:36.885Z</lastmod>
+    <loc>https://questionable.quarto.pub/blog/work/saml-entraid-posit-team.html</loc>
+    <lastmod>2025-08-22T16:06:36.884Z</lastmod>
   </url>
   <url>
-    <loc>https://questionable.quarto.pub/blog/work/rspm_remote_admin_cli.html</loc>
-    <lastmod>2025-09-30T20:12:44.894Z</lastmod>
+    <loc>https://questionable.quarto.pub/blog/work/renv-environments.html</loc>
+    <lastmod>2025-08-22T16:06:36.884Z</lastmod>
   </url>
   <url>
-    <loc>https://questionable.quarto.pub/blog/work/r-repository-settings-workbench.html</loc>
-    <lastmod>2025-08-22T16:06:36.882Z</lastmod>
+    <loc>https://questionable.quarto.pub/blog/work/r-python-repository-settings-workbench-connect.html</loc>
+    <lastmod>2025-09-29T17:29:47.503Z</lastmod>
   </url>
   <url>
-    <loc>https://questionable.quarto.pub/blog/work/r-projects-setup.html</loc>
-    <lastmod>2025-08-22T16:06:36.882Z</lastmod>
+    <loc>https://questionable.quarto.pub/blog/work/r-command-line.html</loc>
+    <lastmod>2025-08-22T16:06:36.881Z</lastmod>
   </url>
   <url>
-    <loc>https://questionable.quarto.pub/blog/work/R package installation improvements on Workbench.html</loc>
-    <lastmod>2025-08-22T16:06:36.864Z</lastmod>
+    <loc>https://questionable.quarto.pub/blog/work/python-projects-setup.html</loc>
+    <lastmod>2026-10-08T15:18:28.279Z</lastmod>
   </url>
   <url>
-    <loc>https://questionable.quarto.pub/blog/work/Python-binaries.html</loc>
-    <lastmod>2026-05-04T17:17:15.499Z</lastmod>
+    <loc>https://questionable.quarto.pub/blog/work/pre-reqs-for-installs.html</loc>
+    <lastmod>2026-04-13T16:56:04.526Z</lastmod>
   </url>
   <url>
-    <loc>https://questionable.quarto.pub/blog/work/Positron.html</loc>
-    <lastmod>2026-09-17T17:03:34.242Z</lastmod>
+    <loc>https://questionable.quarto.pub/blog/work/posit-team-database.html</loc>
+    <lastmod>2025-11-12T16:41:44.425Z</lastmod>
   </url>
   <url>
-    <loc>https://questionable.quarto.pub/blog/work/parallelization.html</loc>
-    <lastmod>2025-08-22T16:36:55.687Z</lastmod>
+    <loc>https://questionable.quarto.pub/blog/work/pm-vuln-blocking-cooldown.html</loc>
+    <lastmod>2026-12-23T16:15:04.339Z</lastmod>
+  </url>
+  <url>
+    <loc>https://questionable.quarto.pub/blog/work/multi-user-cifs-mount.html</loc>
+    <lastmod>2026-12-09T19:05:32.157Z</lastmod>
   </url>
   <url>
     <loc>https://questionable.quarto.pub/blog/work/Monitoring Posit Team.html</loc>
@@ -73,8 +85,16 @@
     <lastmod>2025-08-22T16:06:36.866Z</lastmod>
   </url>
   <url>
-    <loc>https://questionable.quarto.pub/blog/work/delta-lake-and-azure.html</loc>
+    <loc>https://questionable.quarto.pub/blog/work/git-and-sagemaker.html</loc>
     <lastmod>2025-08-22T16:06:36.866Z</lastmod>
+  </url>
+  <url>
+    <loc>https://questionable.quarto.pub/blog/work/databricks-and-uc-and-sparklyr.html</loc>
+    <lastmod>2026-02-02T16:47:50.343Z</lastmod>
+  </url>
+  <url>
+    <loc>https://questionable.quarto.pub/blog/work/connect-observability.html</loc>
+    <lastmod>2026-12-17T15:55:32.309Z</lastmod>
   </url>
   <url>
     <loc>https://questionable.quarto.pub/blog/work/Configuring Jupyter.html</loc>
@@ -145,12 +165,20 @@
     <lastmod>2026-09-28T20:08:39.632Z</lastmod>
   </url>
   <url>
-    <loc>https://questionable.quarto.pub/blog/work/databricks-and-uc-and-sparklyr.html</loc>
-    <lastmod>2026-02-02T16:47:50.343Z</lastmod>
+    <loc>https://questionable.quarto.pub/blog/work/connect-kerberos.html</loc>
+    <lastmod>2026-12-09T18:56:20.311Z</lastmod>
   </url>
   <url>
-    <loc>https://questionable.quarto.pub/blog/work/git-and-sagemaker.html</loc>
+    <loc>https://questionable.quarto.pub/blog/work/data.html</loc>
+    <lastmod>2026-12-23T20:27:44.864Z</lastmod>
+  </url>
+  <url>
+    <loc>https://questionable.quarto.pub/blog/work/delta-lake-and-azure.html</loc>
     <lastmod>2025-08-22T16:06:36.866Z</lastmod>
+  </url>
+  <url>
+    <loc>https://questionable.quarto.pub/blog/work/git-cheatsheet.html</loc>
+    <lastmod>2026-12-23T16:36:40.846Z</lastmod>
   </url>
   <url>
     <loc>https://questionable.quarto.pub/blog/work/How to EntraID with Posit Team using JIT.html</loc>
@@ -158,55 +186,63 @@
   </url>
   <url>
     <loc>https://questionable.quarto.pub/blog/work/LLMs.html</loc>
-    <lastmod>2026-09-23T19:54:34.500Z</lastmod>
+    <lastmod>2026-10-14T21:27:14.189Z</lastmod>
   </url>
   <url>
     <loc>https://questionable.quarto.pub/blog/work/mounting-drives-server.html</loc>
     <lastmod>2025-08-22T16:06:36.879Z</lastmod>
   </url>
   <url>
-    <loc>https://questionable.quarto.pub/blog/work/posit-team-database.html</loc>
-    <lastmod>2025-11-12T16:41:44.425Z</lastmod>
+    <loc>https://questionable.quarto.pub/blog/work/parallelization.html</loc>
+    <lastmod>2025-08-22T16:36:55.687Z</lastmod>
   </url>
   <url>
-    <loc>https://questionable.quarto.pub/blog/work/pre-reqs-for-installs.html</loc>
-    <lastmod>2026-04-13T16:56:04.526Z</lastmod>
+    <loc>https://questionable.quarto.pub/blog/work/posit-databases.html</loc>
+    <lastmod>2026-12-09T19:07:50.076Z</lastmod>
   </url>
   <url>
-    <loc>https://questionable.quarto.pub/blog/work/python-projects-setup.html</loc>
-    <lastmod>2026-06-18T16:39:40.080Z</lastmod>
+    <loc>https://questionable.quarto.pub/blog/work/Positron.html</loc>
+    <lastmod>2026-09-17T17:03:34.242Z</lastmod>
   </url>
   <url>
-    <loc>https://questionable.quarto.pub/blog/work/r-command-line.html</loc>
-    <lastmod>2025-08-22T16:06:36.881Z</lastmod>
+    <loc>https://questionable.quarto.pub/blog/work/Python-binaries.html</loc>
+    <lastmod>2026-05-04T17:17:15.499Z</lastmod>
   </url>
   <url>
-    <loc>https://questionable.quarto.pub/blog/work/r-python-repository-settings-workbench-connect.html</loc>
-    <lastmod>2025-09-29T17:29:47.503Z</lastmod>
+    <loc>https://questionable.quarto.pub/blog/work/R package installation improvements on Workbench.html</loc>
+    <lastmod>2025-08-22T16:06:36.864Z</lastmod>
   </url>
   <url>
-    <loc>https://questionable.quarto.pub/blog/work/renv-environments.html</loc>
-    <lastmod>2025-08-22T16:06:36.884Z</lastmod>
+    <loc>https://questionable.quarto.pub/blog/work/r-projects-setup.html</loc>
+    <lastmod>2025-08-22T16:06:36.882Z</lastmod>
   </url>
   <url>
-    <loc>https://questionable.quarto.pub/blog/work/saml-entraid-posit-team.html</loc>
-    <lastmod>2025-08-22T16:06:36.884Z</lastmod>
+    <loc>https://questionable.quarto.pub/blog/work/r-repository-settings-workbench.html</loc>
+    <lastmod>2025-08-22T16:06:36.882Z</lastmod>
   </url>
   <url>
-    <loc>https://questionable.quarto.pub/blog/work/securing-credentials.html</loc>
+    <loc>https://questionable.quarto.pub/blog/work/rspm_remote_admin_cli.html</loc>
+    <lastmod>2025-09-30T20:12:44.894Z</lastmod>
+  </url>
+  <url>
+    <loc>https://questionable.quarto.pub/blog/work/secrets-and-pinning-files.html</loc>
+    <lastmod>2025-08-22T16:06:36.885Z</lastmod>
+  </url>
+  <url>
+    <loc>https://questionable.quarto.pub/blog/work/sharepoint-access.html</loc>
+    <lastmod>2026-09-17T17:46:09.998Z</lastmod>
+  </url>
+  <url>
+    <loc>https://questionable.quarto.pub/blog/work/shiny-apps-and-analytics.html</loc>
     <lastmod>2025-08-22T16:06:36.886Z</lastmod>
   </url>
   <url>
-    <loc>https://questionable.quarto.pub/blog/work/sharepoint-oh-no.html</loc>
-    <lastmod>2025-08-22T16:06:36.886Z</lastmod>
+    <loc>https://questionable.quarto.pub/blog/work/system-dependencies-r.html</loc>
+    <lastmod>2025-08-22T16:06:36.887Z</lastmod>
   </url>
   <url>
-    <loc>https://questionable.quarto.pub/blog/work/Snowflake-managed-credentials-examples.html</loc>
-    <lastmod>2026-05-07T17:19:32.777Z</lastmod>
-  </url>
-  <url>
-    <loc>https://questionable.quarto.pub/blog/work/validation.html</loc>
-    <lastmod>2026-09-28T19:56:20.112Z</lastmod>
+    <loc>https://questionable.quarto.pub/blog/work/validation2.html</loc>
+    <lastmod>2026-10-08T15:20:47.430Z</lastmod>
   </url>
   <url>
     <loc>https://questionable.quarto.pub/blog/work/vetiver.html</loc>
@@ -215,6 +251,10 @@
   <url>
     <loc>https://questionable.quarto.pub/blog/work/workbench-azure-custom-oauth.html</loc>
     <lastmod>2026-07-31T17:27:58.572Z</lastmod>
+  </url>
+  <url>
+    <loc>https://questionable.quarto.pub/blog/work/workbench-custom-login.html</loc>
+    <lastmod>2025-08-22T16:06:36.888Z</lastmod>
   </url>
   <url>
     <loc>https://questionable.quarto.pub/blog/work/workbench-llms-copilot.html</loc>

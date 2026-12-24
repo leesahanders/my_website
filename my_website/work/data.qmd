@@ -1,0 +1,217 @@
+---
+title: "The state of performant data: 2026"
+description: "My favorite links and resources"
+author: "Lisa"
+date: "2026-12-23"
+format:
+  html:
+    code-fold: true
+    code-summary: "Show the code"
+editor: source
+toc: true
+image: "img/"
+draft: false
+freeze: true
+filters:
+   - lightbox
+lightbox: auto
+categories:
+  - Posit
+---
+
+Your data keeps growing and your dashboard keeps getting slower. This comes up in nearly every conversation I have about data strategy, and it almost never has one answer. What helps is a way to break the problem into layers, so you can tell which layer is actually slow and what your options are at that layer. This is my working set of notes and links.
+
+## Three questions that decide most of it
+
+Before reaching for a tool, answer these for each dataset:
+
+- **How fresh does it have to be?** Live to the second, or good as of this morning? This one question rules out or rules in half the options.
+- **How big is the thing a user actually looks at?** Not the size of the source table. The size of the result on the screen. These are usually different by several orders of magnitude, and that gap is where the performance is hiding.
+- **Does the app only read, or does it write back?** Writing back is a different problem with different tools, and it is the one most likely to push you toward a real database.
+
+If you answer those three honestly, the right pattern usually picks itself.
+
+## The layers
+
+It helps me to think of a chain from where the bytes sit to what the user sees. Each link can be the slow one, and each has its own set of choices.
+
+### Storage format
+
+How the bytes sit on disk or in object storage. Parquet is the default worth knowing: columnar, compressed, and it stores types and statistics so a reader can skip whole chunks of a file without opening them. CSV loses types and forces a full scan. RDS is fine for one R user and a dead end for anything else.
+
+Partitioning matters as much as format. A dataset split into directories by date or team means a query that filters on date only reads the matching files. Jumping Rivers has the clearest writing on this: [Understanding the Parquet file format](https://www.jumpingrivers.com/blog/parquet-file-format-big-data-r/) and [Parquet vs the RDS Format](https://www.jumpingrivers.com/blog/arrow-rds-parquet-comparison/).
+
+### Wire format
+
+How data moves from the database to your session. This is the layer people forget. A traditional ODBC or JDBC driver hands back rows one at a time, and your client reassembles them into a columnar structure. On a large result set that conversion can cost more than the query did.
+
+[ADBC](https://arrow.apache.org/adbc/) is the alternative: Arrow-native database access, where results come back already in Arrow columnar format, so the copies and conversions go away. There are drivers for Snowflake, PostgreSQL, BigQuery, Redshift, Databricks and SQL Server. In R the entry point is [adbcdrivermanager](https://arrow.apache.org/adbc/current/r/adbcdrivermanager/), which is honest about being a low-level developer-facing interface.
+
+A caveat worth holding onto: ADBC optimizes getting data in and out of a database. If your complaint is that a dashboard feels sluggish once the data is already loaded, ADBC is the wrong layer and will not help. It is excellent when the bottleneck is genuinely transfer time, and the clearest case is bulk writes, where row-by-row inserts through a traditional driver are often the slowest thing in a pipeline by a wide margin. I have not found a good published benchmark comparing ADBC to ODBC, so treat the gains as something to measure on your own data rather than a number to quote.
+
+### Local engine
+
+What computes once the data is on your side. In-memory data frames are the default and work until they do not. Above that there are two serious options.
+
+[arrow](https://arrow.apache.org/docs/r/articles/dataset.html) lets you write dplyr against a directory of parquet files. The verbs record what you asked for and do not evaluate until you call `collect()`, and all the work is pushed down to the individual data files. It reads parquet from S3 directly. The caveat from the docs is worth saying out loud: the Dataset API offers no transaction support and no ACID guarantees. It is a reader, not a database.
+
+Two things that bite people here. First, schema drift. For a directory or a vector of file paths, [`open_dataset()`](https://arrow.apache.org/docs/r/reference/open_dataset.html) defaults `unify_schemas` to `FALSE`, and the docs say that when it is `FALSE`, "only the first fragment will be inspected for its schema." That is the fast path, and it assumes every file matches. If a column changed type three months into your partitioned dataset, you will not find out from an error. Set `unify_schemas = TRUE` when you are not certain, and accept the slower open.
+
+Second, where the files actually live. Parquet on a network mount means your dashboard's availability is now the mount's availability. A read that normally takes a second will hang indefinitely if the mount is missing or unresponsive from the server running the content, and it will not look like a data problem when it happens. Object storage or local disk avoids a failure mode that is genuinely unpleasant to debug.
+
+[DuckDB](https://duckdb.org/) is the other, and it gets its own section below.
+
+### What stays in the database
+
+The cheapest query is the one whose results never leave the warehouse. [dbplyr](https://dbplyr.tidyverse.org/) translates dplyr to SQL and runs it where the data lives, so you pull back the summary instead of the source. If a dashboard shows twelve monthly totals, there is no reason for ten million rows to cross the network.
+
+[ggsql](https://ggsql.org/) is a newer and stranger take on the same idea. It is not an R package. It is a SQL language extension that adds a grammar-of-graphics vocabulary to SQL itself, with clauses like `VISUALISE ... AS x/y/color` and `DRAW`. All calculations are pushed to the database so you only extract what is needed for the visual. It is in beta and works against DuckDB, SQLite, MotherDuck, PostgreSQL, Redshift and ODBC.
+
+### Who the query runs as
+
+Easy to treat as a security detail and then discover it is a performance and architecture constraint. If every user queries as a shared service account, you can cache aggressively because everyone sees the same results. If each user queries as themselves through an OAuth integration, your cache has to be per-user or it leaks. Decide this early, because it changes what the rest of the stack can do. See [Securing deployed content and data access patterns](https://solutions.posit.co/connections/db/best-practices/deployment/).
+
+### When it runs
+
+The last layer, and the one with the best return. Work done at 3am on a schedule costs the user nothing at 9am. A scheduled job that writes a summary table, a parquet extract, or a pin turns an expensive live query into a cheap read. [Options for scheduling data science tasks](https://solutions.posit.co/operations/scheduling/) covers the mechanics.
+
+## Where should the computation happen
+
+Here is the ladder I walk, cheapest first. Try each rung before the next one.
+
+1. **Push the aggregation into the warehouse.** dbplyr against Redshift, Snowflake, Athena or whatever you have, returning small results. No new infrastructure, no new format, no copy of the data to keep in sync.
+2. **Schedule an extract to parquet and read it with arrow.** Good when the source is slow or expensive to query, and the data only needs to be fresh daily. You now own a copy, which is a real cost.
+3. **Use pins for small cached objects.** A nightly summary, a trained model, a lookup table. Simple and very fast to read.
+4. **Put DuckDB in front of the files.** For larger-than-memory analytical work where you want SQL performance with dplyr syntax.
+5. **Run a real database.** Postgres when you are writing back or need transactions. A columnar server like ClickHouse for high-volume event or telemetry data with many concurrent readers. Your existing warehouse when governance or row-level security is the actual requirement. This rung is infrastructure you have to operate, so it should be a decision about the platform, not a fix for one dashboard.
+
+Most teams jump to rung four because it is the interesting one, when rung one would have solved it. The fastest fix is usually not sending the data in the first place.
+
+## DuckDB
+
+DuckDB has earned the attention it is getting. It is an in-process analytical database, so there is no server to run, and it reads parquet and CSV directly from disk or S3 without importing anything first. For a Shiny app sitting on a few hundred million rows of parquet, it turns a question that used to need a warehouse into a local file read.
+
+For R users, [duckplyr](https://duckplyr.tidyverse.org/) is the easiest entry point: dplyr syntax, DuckDB underneath, falling back to regular dplyr when it hits something it cannot translate. The tidyverse blog ran it on the 6,001,215-row TPC-H `lineitem` table and measured a median of 611.6ms for dplyr against 72.3ms for duckplyr. That is a real gap, and it comes with no change to how you write the code.
+
+The more interesting number comes from outside Posit. David Schoch's [practical benchmark of duckplyr](https://blog.schochastics.net/posts/2025-03-10_practical-benchmark-duckplyr/) runs a grouped summarise and a join over about 1.24 million rows of football results, comparing dplyr, duckplyr, data.table, polars, tidypolars and collapse. duckplyr wins both, and the ordering is the part worth sitting with: on the summarise it is roughly 9 times faster than data.table and about 50 times faster than dplyr, and on the join it is roughly 6 times faster than data.table and 30 times faster than dplyr. The absolute timings are not directly comparable between his two tables, so I would quote the ratios and not the milliseconds.
+
+That matters because of a move I see teams make a lot. An app is slow, so the team rewrites it away from the tidyverse and into data.table, which is a large and permanent cost in readability and in who on the team can maintain the code. This benchmark says that rewrite buys you less than changing the engine underneath while keeping the dplyr code exactly as it is. Schoch is explicit that this is not a rigorous analysis and is tailored to his own use case, so treat it as a strong hint rather than proof. But it is a hint pointing away from an expensive rewrite.
+
+If you want something current rather than a snapshot, the [database-like ops benchmark](https://duckdblabs.github.io/db-benchmark/) is the one to watch. It started at H2O.ai, who stopped maintaining it in 2021, and DuckDB Labs picked it up in 2023. It runs groupby and join over 0.5 GB, 5 GB and 50 GB, which is 10 million to 1 billion rows, across dplyr, data.table, DuckDB, Polars, ClickHouse, Spark and others. The most recent report was generated on 25 November 2026 and the run took about 71 hours. Two caveats: results now refresh when someone opens a pull request rather than on a schedule, and the benchmark is maintained by a party with an interest in the outcome, which does not make it wrong but is worth knowing.
+
+I would also resist concluding that duckplyr is simply the fastest thing in R. It is not, consistently. Different benchmarks disagree, and the disagreement is informative: the winner depends on the operation, on the size, and most of all on whether the data is already sitting in memory or still on disk. DuckDB's advantage is largest when it can read files directly and skip work, which is the case most dashboards are actually in. For data already loaded in a session, `collapse` and Polars both post very strong numbers and sometimes win outright. This is the ordinary situation with benchmarks, which is why the only one that settles an argument is the one you run on your data.
+
+A few things worth knowing before going all in:
+
+- **It is not a replacement for your warehouse.** It is a very good local engine. Governance, concurrent writes, row-level security and the rest still live upstream.
+- **Concurrency is limited.** One process writing at a time. For a read-only dashboard over files this does not matter. For anything collecting user input, it does.
+- **It is showing up inside other products.** AWS announced [Athena powered by DuckDB](https://aws.amazon.com/athena/) in preview on 1 December 2026, in five regions. DuckDB's own [DuckDB Scales](https://duckdb.org/2026/12/01/duckdb-scales) post is the better read on where this is going.
+- **Parquet is still the thing that matters.** DuckDB is fast partly because it reads good files well. If you fix nothing else, fix the format and the partitioning, and you keep the benefit whichever engine you choose later.
+
+The honest summary: DuckDB is the best default local engine right now, and that is a different claim from "move everything to DuckDB."
+
+### The server-shaped version
+
+If the answer to "how big is the source" is genuinely enormous and many people query it at once, the same columnar idea exists as a server you run. [ClickHouse](https://clickhouse.com/docs/concepts/why-clickhouse-is-so-fast) is the one people mean most often. It is the opposite trade from DuckDB: real infrastructure to operate, in exchange for concurrency, scale and a thing that lives independently of any one analyst's session.
+
+I would not reach for it to fix a slow dashboard. It is an answer to "our warehouse is too slow and too expensive for the analytical queries we run constantly," which is a platform decision, not an app decision. For R there is [RClickhouse](https://cran.r-project.org/package=RClickhouse) on CRAN, and Python has an [official client](https://clickhouse.com/docs/integrations/python). Worth knowing it exists so you can recognize when someone has correctly picked it, and when they have brought a database server to a `bindCache()` problem.
+
+## pins, and where it stops
+
+[pins](https://pins.rstudio.com/articles/pins.html) is great for one specific job. A scheduled process computes something once, writes it, and a group of apps read it fast. A nightly summary, a model object, a lookup table. On Connect, [`pin_reactive_read()`](https://pins.rstudio.com/articles/posit-connect.html) is the pattern: a scheduled report writes the pin, the app reads it reactively, and the data only changes when `pin_write()` runs.
+
+It stops working on size and on concurrency, and both limits are documented.
+
+On size, the vignette says not to use pins with files over 500 MB, and adds that routinely pinning data larger than that means you should reconsider your data engineering pipeline. Most boards move pins over HTTP, which is why.
+
+On concurrency, it is blunter: pins cannot manage concurrent writes, because the package reads and writes whole files. The docs name the exact anti-pattern as a Shiny app that collects data from users who may be using the app at the same time. If you are writing back, you want a database, and for most apps that means Postgres. This is rung five, and it is the one case where I would skip straight to it rather than work up the ladder, because no amount of caching fixes a write conflict.
+
+pins does support parquet. The R types are `rds`, `csv`, `parquet`, `arrow`, `json` and `qs2`, parquet goes through nanoparquet, and the docs call it an excellent choice for storing tabular data. Python supports `csv`, `arrow`, `parquet`, `joblib` and `json`. There is no published benchmark, so I would not promise anyone a speed number.
+
+One related thing that surprises people: Posit Connect has no server-side data cache. The [runtime caches](https://docs.posit.co/connect/admin/server-management/runtime-caches/index.html) hold R packages and Python environments, not data. There is a persistent per-content directory under `app-data`, but the content manages it itself and Connect offers publishers no way to empty it. Caching data is the app author's job. Connect provides the disk.
+
+## Measure before you change any of this
+
+Everything above is architecture. A lot of slow dashboards are not architecture problems.
+
+There are many ways to be slow, and they do not all have the same fix. Worth separating two of them early, because they pull in opposite directions. One is "this computation takes too long," which everything above is about. The other is "the app feels unresponsive while it works," which is a different complaint and sometimes has a cheaper answer. An app can be made to *feel* faster without the computation finishing any sooner, by not blocking the interface while it runs. [mirai](https://mirai.r-lib.org/) moves the work off the main process so Shiny stays free to accept interactions. If users are complaining that the whole app freezes when one person clicks something, that is the fix, and no amount of parquet will produce it.
+
+[profvis](https://profvis.r-lib.org/) tells you where the time goes for one user. [shinyloadtest](https://rstudio.github.io/shinyloadtest/) tells you what happens with twenty. They answer different questions and teams reach for the second when they have the first. Start by asking whether the app is slow for one person or only slow when several people are on it, because the fix is completely different.
+
+On the Shiny side, [`bindCache()`](https://shiny.posit.co/r/articles/improve/caching/) is the highest-value change most apps have not made. [Mastering Shiny, chapter 23](https://mastering-shiny.org/performance.html) is still the best single read on the topic.
+
+A note on async, because advice here has aged. [ExtendedTask](https://shiny.posit.co/r/articles/improve/nonblocking/) landed in Shiny 1.8.1 in March 2024. It does not replace promises, it is built on them, and direct async still has its uses. The distinction that matters: the older promises approach does not make an app more responsive for a single user, only for multiple concurrent users. If you have one analyst watching one slow dashboard, older articles may point you at a technique that explicitly does not fix your case. [promises](https://rstudio.github.io/promises/) now treats mirai as the default starting point, with future described as the alternative that pre-dates it.
+
+There is one more option that does not fit neatly into the layers, and it is often the right one: take the heavy work out of the Shiny process entirely. Move it behind an API with [plumber](https://www.rplumber.io/), called with [httr2](https://httr2.r-lib.org/) and ideally from inside mirai so the request itself does not block, and the app becomes a thin client that asks for a result. You get to scale, cache and restart that work independently of the dashboard, and the same endpoint can serve a notebook, a scheduled job or another team. It is more moving parts, so it is not a first move, but it is the structural fix when an app is slow because it is doing something that was never really the app's job.
+
+## Resources
+
+**Formats and files**
+
+- [Understanding the Parquet file format](https://www.jumpingrivers.com/blog/parquet-file-format-big-data-r/)
+- [Parquet vs the RDS Format](https://www.jumpingrivers.com/blog/arrow-rds-parquet-comparison/)
+- [Reading and Writing Data with {arrow}](https://www.jumpingrivers.com/blog/arrow-reading-writing-feather-hive-parquet/)
+- [arrow datasets: dplyr pushed down to parquet, including on S3](https://arrow.apache.org/docs/r/articles/dataset.html)
+- [Reading large spatial data](https://www.jumpingrivers.com/blog/large-spatial-data-r-sql/), where the pattern generalizes well past spatial
+
+**DuckDB**
+
+- [DuckDB R client](https://duckdb.org/docs/stable/clients/r)
+- [duckplyr](https://duckplyr.tidyverse.org/), dplyr syntax over DuckDB
+- [duckplyr: dplyr Powered by DuckDB](https://posit.co/blog/duckplyr-dplyr-powered-by-duckdb), a collaboration between the dplyr team, cynkra and DuckDB
+- [Databases with Posit](https://posit.co/blog/databases-with-posit#duckdb), which walks through DuckDB, Snowflake and Databricks
+- [Analyzing open government data with duckplyr](https://duckdb.org/2024/10/09/analyzing-open-government-data-with-duckplyr)
+- [DuckDB Scales](https://duckdb.org/2026/12/01/duckdb-scales)
+- [DuckDB concurrency docs](https://duckdb.org/docs/current/connect/concurrency), a short read and worth doing before you commit to it
+- [DuckCon #7](https://opensource.posit.co/events/duckcon7/), recordings worth a browse
+- [Posit Open Source](https://opensource.posit.co/), where you can see this in shipped form: Positron's Data Explorer and Data Connections are DuckDB-backed
+- [Why ClickHouse is so fast](https://clickhouse.com/docs/concepts/why-clickhouse-is-so-fast), for when the columnar idea needs to be a server instead of a file
+
+**Learning DuckDB**
+
+- [DuckDB in Action](https://motherduck.com/duckdb-book-brief/), the Manning book, free PDF from MotherDuck. Chapter 9 covers building and deploying data apps. Also on [O'Reilly](https://www.oreilly.com/library/view/duckdb-in-action/9781633437258/)
+- [Introduction to DuckDB SQL](https://www.datacamp.com/code-along/introduction-to-duckdb-sql), a free DataCamp code-along
+- [MotherDuck](https://motherduck.com/), if you want DuckDB as a hosted service rather than a file
+
+**Benchmarks**
+
+- [Database-like ops benchmark](https://duckdblabs.github.io/db-benchmark/), the one that gets re-run. groupby and join from 10 million to 1 billion rows, across dplyr, data.table, DuckDB, Polars, ClickHouse and Spark
+- [A practical benchmark of duckplyr](https://blog.schochastics.net/posts/2025-03-10_practical-benchmark-duckplyr/), independent, at a size closer to what most teams actually have
+
+**Keeping work in the database**
+
+- [dbplyr](https://dbplyr.tidyverse.org/)
+- [ggsql](https://ggsql.org/)
+- [ADBC](https://arrow.apache.org/adbc/) and [adbcdrivermanager](https://arrow.apache.org/adbc/current/r/adbcdrivermanager/)
+- [Securing deployed content, data access patterns](https://solutions.posit.co/connections/db/best-practices/deployment/)
+- [Options for scheduling data science tasks](https://solutions.posit.co/operations/scheduling/)
+
+**pins and Connect**
+
+- [How and what to store as a pin](https://pins.rstudio.com/articles/pins.html), including the size and concurrency guidance
+- [Using pins with Posit Connect](https://pins.rstudio.com/articles/posit-connect.html)
+- [Connect runtime caches](https://docs.posit.co/connect/admin/server-management/runtime-caches/index.html), which hold packages, not data
+- [Connect files and directories](https://docs.posit.co/connect/admin/directories/index.html)
+
+**Making a Shiny app faster**
+
+- [Shiny performance guide](https://shiny.posit.co/r/articles/improve/performance/)
+- [Using caching in Shiny](https://shiny.posit.co/r/articles/improve/caching/) and the [`bindCache()` reference](https://shiny.posit.co/r/reference/shiny/latest/bindcache)
+- [Mastering Shiny, chapter 23: Performance](https://mastering-shiny.org/performance.html)
+- [Non-blocking operations with ExtendedTask](https://shiny.posit.co/r/articles/improve/nonblocking/)
+- [OpenTelemetry in Shiny](https://shiny.posit.co/r/articles/improve/opentelemetry/), for measuring real performance and user behavior in production, and the [release post](https://opensource.posit.co/blog/2025-12-10_shiny-r-1.12/) that introduced it
+- [mirai](https://mirai.r-lib.org/), for moving work off the main process
+- [plumber](https://www.rplumber.io/), for moving work out of the app entirely
+
+**Diagnosing**
+
+- [profvis](https://profvis.r-lib.org/)
+- [shinyloadtest](https://rstudio.github.io/shinyloadtest/)
+- [Five Pre-flight Checks for Your Dashboard](https://www.jumpingrivers.com/blog/five-preflight-checks-dashboard/)
+- [Sluggish system or client code?](https://www.jumpingrivers.com/blog/dplyr-debugging-posit-diffify/)
+- Shiny start-up profiling with Google Lighthouse: [part 1](https://www.jumpingrivers.com/blog/shiny-app-start-up-google-lighthouse-part-1/), [part 2](https://www.jumpingrivers.com/blog/shiny-app-start-up-google-lighthouse-part-2/), [part 3](https://www.jumpingrivers.com/blog/shiny-app-start-up-google-lighthouse-part-3/)
+
+**Worked examples from people who do this for a living**
+
+- Jumping Rivers on [keeping the WHO/Europe COVID-19 app fast as its data grew](https://www.jumpingrivers.com/blog/who-shiny-covid-maintenance-continuous-integration/)
+- Appsilon on [taking an app from 7 minutes to 30 seconds](https://www.appsilon.com/case-studies/critical-apps-wait-time-from-7-minutes-to-30-seconds)
